@@ -59,9 +59,14 @@ jobs:
     needs: publish
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    environment: ssup-hostinger
-    steps:
-      - name: Trigger the restricted SSH command and verify the installed release
+    environment:
+      name: ssup-hostinger
+      deployment: false
+    outputs:
+      retry: ${{ steps.install.outputs.retry }}
+    steps: &install_steps
+      - id: install
+        name: Trigger the restricted SSH command and verify the installed release
         shell: bash
         env:
           REVISION: ${{ needs.publish.outputs.revision }}
@@ -78,9 +83,29 @@ jobs:
           printf '%s\n' "$DEPLOY_KEY" > "$keys/id"
           unset DEPLOY_KEY
           printf '%s\n' "$KNOWN_HOSTS" > "$keys/known_hosts"
-          result=$(ssh -F /dev/null -nT -o BatchMode=yes -o IdentitiesOnly=yes -o IdentityAgent=none \
+          echo "::add-mask::${SSH_TARGET#*@}"
+          echo "::add-mask::${SSH_TARGET%@*}"
+          if ! result=$(ssh -F /dev/null -nT -o BatchMode=yes -o IdentitiesOnly=yes -o IdentityAgent=none \
             -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$keys/known_hosts" \
-            -o HostKeyAlgorithms=ssh-ed25519 -o ConnectTimeout=20 -o ConnectionAttempts=2 \
-            -i "$keys/id" -p "$SSH_PORT" -- "$SSH_TARGET" deploy-ssup)
+            -o HostKeyAlgorithms=ssh-ed25519 -o ConnectTimeout=15 \
+            -i "$keys/id" -p "$SSH_PORT" -- "$SSH_TARGET" deploy-ssup 2>"$keys/error"); then
+            cat "$keys/error" >&2
+            if [[ "$GITHUB_JOB" == deploy ]] && grep -Fq 'Connection timed out' "$keys/error"; then
+              echo '::warning::SSH timed out. Retrying once on a fresh runner.'
+              echo 'retry=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            exit 1
+          fi
           printf '%s\n' "$result"
           grep -Fq "SSUP deployed $REVISION (" <<< "$result" || grep -Fxq "SSUP current: $REVISION" <<< "$result"
+
+  retry-deploy:
+    needs: [publish, deploy]
+    if: needs.deploy.outputs.retry == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: ssup-hostinger
+      deployment: false
+    steps: *install_steps
