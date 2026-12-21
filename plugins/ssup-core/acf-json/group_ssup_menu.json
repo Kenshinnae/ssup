@@ -1,0 +1,53 @@
+{
+    "key": "group_ssup_menu",
+    "title": "Mega menu",
+    "fields": [
+        {
+            "key": "field_ssup_menu_image",
+            "label": "Mega menu image",
+            "name": "ssup_menu_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Add an image to a submenu item to show a card on desktop. Use an 840 × 400 px image or leave blank for a text link.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "min_width": 0,
+            "min_height": 0,
+            "min_size": 0,
+            "max_width": 0,
+            "max_height": 0,
+            "max_size": 0,
+            "mime_types": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "nav_menu_item",
+                "operator": "==",
+                "value": "location\/main"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "",
+    "show_in_rest": false,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1797436702
+}

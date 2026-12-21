@@ -1,0 +1,320 @@
+{
+    "key": "group_ssup_formula",
+    "title": "Formulation details",
+    "fields": [
+        {
+            "key": "field_ssup_formula_formula_summary",
+            "label": "Short description",
+            "name": "formula_summary",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "rows": 3,
+            "new_lines": "",
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_ssup_formula_formula_star",
+            "label": "Featured",
+            "name": "formula_star",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "ui": 1,
+            "default_value": 0,
+            "message": "",
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_ssup_formula_formula_items",
+            "label": "Key ingredients",
+            "name": "formula_items",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "button_label": "Add item",
+            "min": 0,
+            "max": 0,
+            "rows_per_page": 20,
+            "collapsed": "",
+            "sub_fields": [
+                {
+                    "key": "field_ssup_formula_formula_items_ingredient",
+                    "label": "Ingredient",
+                    "name": "ingredient",
+                    "aria-label": "",
+                    "type": "post_object",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "post_type": [
+                        "ssup_ingredient"
+                    ],
+                    "return_format": "id",
+                    "allow_null": 1,
+                    "ui": 1,
+                    "parent_repeater": "field_ssup_formula_formula_items",
+                    "taxonomy": [],
+                    "multiple": 0,
+                    "bidirectional_target": []
+                },
+                {
+                    "key": "field_ssup_formula_formula_items_label",
+                    "label": "Alternative name",
+                    "name": "label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_ssup_formula_formula_items",
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_ssup_formula_formula_items_amount",
+                    "label": "Display amount",
+                    "name": "amount",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_ssup_formula_formula_items",
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
+        },
+        {
+            "key": "field_ssup_formula_facets",
+            "label": "Finder categories",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_ssup_formula_formula_ssup_function",
+            "label": "Function",
+            "name": "formula_ssup_function",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "ssup_function",
+            "field_type": "multi_select",
+            "return_format": "id",
+            "allow_null": 1,
+            "save_terms": 1,
+            "load_terms": 1,
+            "add_term": 0,
+            "multiple": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_ssup_formula_formula_ssup_technology",
+            "label": "Technology",
+            "name": "formula_ssup_technology",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "ssup_technology",
+            "field_type": "multi_select",
+            "return_format": "id",
+            "allow_null": 1,
+            "save_terms": 1,
+            "load_terms": 1,
+            "add_term": 0,
+            "multiple": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_ssup_formula_formula_ssup_platform",
+            "label": "Platform",
+            "name": "formula_ssup_platform",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "ssup_platform",
+            "field_type": "multi_select",
+            "return_format": "id",
+            "allow_null": 1,
+            "save_terms": 1,
+            "load_terms": 1,
+            "add_term": 0,
+            "multiple": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_ssup_formula_formula_ssup_origin",
+            "label": "Source & origin",
+            "name": "formula_ssup_origin",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "ssup_origin",
+            "field_type": "multi_select",
+            "return_format": "id",
+            "allow_null": 1,
+            "save_terms": 1,
+            "load_terms": 1,
+            "add_term": 0,
+            "multiple": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_ssup_formula_formula_ssup_recognition",
+            "label": "Certifications",
+            "name": "formula_ssup_recognition",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "ssup_recognition",
+            "field_type": "multi_select",
+            "return_format": "id",
+            "allow_null": 1,
+            "save_terms": 1,
+            "load_terms": 1,
+            "add_term": 0,
+            "multiple": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_ssup_formula_formula_ssup_moq",
+            "label": "MOQ",
+            "name": "formula_ssup_moq",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "ssup_moq",
+            "field_type": "multi_select",
+            "return_format": "id",
+            "allow_null": 1,
+            "save_terms": 1,
+            "load_terms": 1,
+            "add_term": 0,
+            "multiple": 0,
+            "bidirectional_target": []
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "ssup_formula"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1797422298
+}

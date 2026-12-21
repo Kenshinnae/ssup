@@ -1,0 +1,119 @@
+{
+    "version": 2,
+    "settings": {
+        "layout": {
+            "contentSize": "820px",
+            "wideSize": "1300px"
+        },
+        "color": {
+            "palette": [
+                {
+                    "slug": "navy",
+                    "name": "Navy",
+                    "color": "#0b1429"
+                },
+                {
+                    "slug": "teal",
+                    "name": "Teal",
+                    "color": "#279989"
+                },
+                {
+                    "slug": "forest",
+                    "name": "Forest",
+                    "color": "#213c36"
+                },
+                {
+                    "slug": "mint",
+                    "name": "Mint",
+                    "color": "#dfeeee"
+                },
+                {
+                    "slug": "slate",
+                    "name": "Slate",
+                    "color": "#676f80"
+                },
+                {
+                    "slug": "mist",
+                    "name": "Mist",
+                    "color": "#f2f2f0"
+                },
+                {
+                    "slug": "white",
+                    "name": "White",
+                    "color": "#ffffff"
+                }
+            ]
+        },
+        "typography": {
+            "fontFamilies": [
+                {
+                    "slug": "display",
+                    "name": "Montserrat",
+                    "fontFamily": "Montserrat, sans-serif",
+                    "fontFace": [
+                        {
+                            "fontFamily": "Montserrat",
+                            "fontStyle": "normal",
+                            "fontWeight": "100 900",
+                            "src": [
+                                "file:./assets/fonts/montserrat.woff2"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "slug": "body",
+                    "name": "Google Sans",
+                    "fontFamily": "'Google Sans', sans-serif",
+                    "fontFace": [
+                        {
+                            "fontFamily": "Google Sans",
+                            "fontStyle": "normal",
+                            "fontWeight": "400 700",
+                            "src": [
+                                "file:./assets/fonts/google-sans-latin-wght-normal.woff2"
+                            ]
+                        },
+                        {
+                            "fontFamily": "Google Sans",
+                            "fontStyle": "italic",
+                            "fontWeight": "400 700",
+                            "src": [
+                                "file:./assets/fonts/google-sans-latin-wght-italic.woff2"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "spacing": {
+            "spacingSizes": [
+                {
+                    "slug": "xs",
+                    "name": "XS",
+                    "size": "8px"
+                },
+                {
+                    "slug": "sm",
+                    "name": "Small",
+                    "size": "16px"
+                },
+                {
+                    "slug": "md",
+                    "name": "Medium",
+                    "size": "24px"
+                },
+                {
+                    "slug": "lg",
+                    "name": "Large",
+                    "size": "40px"
+                },
+                {
+                    "slug": "xl",
+                    "name": "Section",
+                    "size": "clamp(64px,6.667vw,96px)"
+                }
+            ]
+        }
+    }
+}

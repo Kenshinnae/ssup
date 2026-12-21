@@ -1,0 +1,59 @@
+.ssup-category-manager{max-width:1280px;color:#172b35;padding-bottom:24px}
+.ssup-category-manager *{box-sizing:border-box}
+.ssup-category-manager [hidden]{display:none!important}
+.ssup-manager-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:18px 0}
+.ssup-manager-heading h1{font-weight:600;padding:0}
+.ssup-manager-heading p{margin:8px 0 0;color:#646970}
+.ssup-manager-help{background:#eaf3f2;border-left:4px solid #218679;padding:14px 18px;margin-bottom:24px!important}
+.ssup-group{background:#fff;border:1px solid #d5dcdf;border-radius:9px;margin:0 0 22px;padding:22px;box-shadow:0 1px 2px #172b3505;scroll-margin:56px}
+.ssup-card-heading{display:flex;align-items:flex-end;gap:14px}
+.ssup-category-manager label{display:block;font-size:13px;font-weight:500}
+.ssup-category-manager input:not([type=hidden]),.ssup-category-manager select{display:block;width:100%;max-width:none;min-height:39px;margin:7px 0 0;font-size:14px;font-weight:400;border-color:#a5afb3;border-radius:4px}
+.ssup-category-manager input:focus,.ssup-category-manager select:focus{border-color:#218679;box-shadow:0 0 0 1px #218679}
+.ssup-category-manager .ssup-group>.ssup-card-heading>.ssup-name input{font-size:19px;font-weight:600;min-height:45px}
+.ssup-name{flex:1;min-width:160px}
+.ssup-move-controls{display:flex;gap:4px;align-items:center;flex-shrink:0;padding-bottom:2px}
+.ssup-move-controls .button{font-size:19px;min-width:31px;padding:0 7px;line-height:32px;min-height:34px;color:#216e65;border-color:#b7ccc8;background:#fff}
+.ssup-move-controls .button:disabled{opacity:.4}
+.ssup-drag{border:0;background:transparent;color:#6b7d82;cursor:grab;padding:2px 5px;font-size:28px;line-height:32px;border-radius:3px;touch-action:pan-y}
+.ssup-drag:active{cursor:grabbing}
+.ssup-drag:focus-visible{outline:2px solid #2271b1;outline-offset:1px}
+.ssup-subgroup-list{margin:22px 0 0 17px;border-left:3px solid #dbe9e6;padding-left:19px}
+.ssup-subgroup+.ssup-subgroup{border-top:1px solid #e3e8e9;padding-top:22px;margin-top:24px}
+.ssup-options{margin-top:16px;border:1px solid #dce4e5;border-radius:6px;background:#fff}
+.ssup-options>summary{cursor:pointer;padding:13px 16px;background:#f4f8f7;font-weight:600;border-radius:5px;color:#216e65}
+.ssup-option-count{display:inline-block;min-width:25px;border-radius:20px;background:#dfebe9;padding:1px 8px;margin-left:5px;text-align:center;font-size:12px}
+.ssup-summary-hint{float:right;font-weight:400;color:#687e80;font-size:12px}
+.ssup-options-body{padding:15px}
+.ssup-options-toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:15px}
+.ssup-options-toolbar label{max-width:350px;flex:1 1 145px}
+.ssup-options-toolbar .button{min-height:37px;line-height:35px}
+.ssup-term-row{display:grid;grid-template-columns:105px minmax(130px,1.8fr) minmax(100px,1.2fr) minmax(130px,1fr) max-content;align-items:end;gap:10px;padding:13px 0;border-top:1px solid #edf0f1;margin-left:calc(var(--depth)*16px);scroll-margin:65px}
+.ssup-term-row .ssup-name{min-width:0}
+.ssup-term-row select,.ssup-term-row input{font-size:13px}
+.ssup-term-row select.is-pending{color:#747d87;background-color:#f5f5f6}
+.ssup-delete{background:none;border:0;color:#b32d2e;text-decoration:underline;cursor:pointer;padding:9px 0;font-size:12px;flex-shrink:0}
+.ssup-add-subgroup{margin:18px 0 0 38px!important}
+.ssup-add-main{margin-bottom:24px!important;min-height:40px!important;line-height:38px!important}
+.ssup-save-bar{position:sticky;bottom:0;z-index:50;display:flex;align-items:center;gap:14px;padding:16px 22px;background:#fff;border:1px solid #c9d6d6;border-radius:8px;box-shadow:0 -5px 24px #172b3514}
+.ssup-save-bar p{margin:0;flex:1;color:#52656b;font-size:14px}
+.ssup-save-bar p.is-error{color:#b32d2e}
+.ssup-save-bar .button-primary{background:#227f73;border-color:#227f73;flex-shrink:0;font-size:14px}
+.ssup-save-bar .button-primary:hover{background:#19675d;border-color:#19675d}
+.has-changes .ssup-save-bar{border-color:#6ca69f}
+.has-changes .ssup-save-bar p:not(.is-error){color:#176e63}
+.ssup-search-note{color:#69757a;font-size:12px}
+.ssup-sort-item.is-dragging{opacity:.45}
+.ssup-sort-item.is-drop-target{outline:2px dashed #218679;outline-offset:4px}
+#ssup-category-editor[aria-busy=true]{cursor:progress}
+@media(max-width:1200px){.ssup-term-row{grid-template-columns:105px minmax(150px,1fr) minmax(130px,1fr) max-content}.ssup-term-row>.ssup-name{grid-column:2/4}.ssup-term-row>.ssup-delete{grid-column:4;grid-row:1}.ssup-term-row>label:not(.ssup-name){grid-row:2}.ssup-term-row>label:nth-of-type(2){grid-column:2}.ssup-term-row>label:nth-of-type(3){grid-column:3}}
+@media(max-width:782px){.ssup-group{padding:15px}.ssup-subgroup-list{margin-left:0;padding-left:10px}.ssup-card-heading{gap:9px;flex-wrap:wrap}.ssup-summary-hint{display:none}.ssup-move-controls .button{min-width:36px;min-height:38px;line-height:36px}.ssup-term-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) max-content;gap:9px}.ssup-term-row .ssup-move-controls{grid-column:1/3}.ssup-term-row>.ssup-name{grid-column:1/4;grid-row:2}.ssup-term-row>.ssup-delete{grid-column:3;grid-row:1}.ssup-term-row>label:nth-of-type(2){grid-column:1;grid-row:3}.ssup-term-row>label:nth-of-type(3){grid-column:2/4;grid-row:3}.ssup-term-row select,.ssup-term-row input{font-size:16px}.ssup-save-bar{flex-wrap:wrap;padding:12px;gap:10px;bottom:0}.ssup-save-bar p{flex-basis:100%;font-size:13px}.ssup-save-bar .button-primary{flex:1;padding:0 15px;min-height:43px;line-height:41px}.ssup-manager-heading{align-items:flex-start;flex-direction:column}.ssup-options-body{padding:10px}.ssup-add-subgroup{margin-left:0!important}}
+@media(prefers-reduced-motion:reduce){.ssup-category-manager *{scroll-behavior:auto!important}}
+
+.ssup-delete-category{padding:10px 6px;font-size:13px;white-space:nowrap}
+.ssup-delete-confirm{margin:16px 0;padding:16px;border:1px solid #dfb5b5;border-left:4px solid #b32d2e;border-radius:5px;background:#fff8f8;color:#5f2526}
+.ssup-delete-confirm p{margin:8px 0 14px;line-height:1.7}
+.ssup-delete-confirm .ssup-confirm-delete{border-color:#b32d2e;color:#b32d2e;background:#fff}
+.ssup-delete-confirm .ssup-confirm-delete:hover{background:#b32d2e;color:#fff}
+
+.ssup-category-manager .ssup-field-help{margin:8px 0 0;color:#536970;font-size:12px;line-height:1.7}
