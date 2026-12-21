@@ -10,14 +10,20 @@ cd "$box"
 root=public_html/wp-content
 theme=$root/themes/ssup-innovation
 plugin=$root/plugins/ssup-core
-mkdir -p "$theme" "$plugin" "$root/uploads" "$root/plugins/unrelated"
+mkdir -p "$theme" "$plugin" "$root/uploads" "$root/plugins/unrelated" "$root/themes/unrelated"
 echo previous > "$theme/style.css"
 echo previous > "$plugin/ssup-core.php"
 echo untouched > "$root/uploads/photo.jpg"
 echo unrelated > "$root/plugins/unrelated/hello.php"
+echo original > "$root/themes/unrelated/style.css"
 echo preserved > "$theme/extra-file.txt"
 bash ssup-deploy.sh
 test -s "$theme/dist/manifest.json" && test -s "$plugin/ssup-core.php"
+for package in themes/ssup-innovation plugins/ssup-core; do
+  marker="$package/ssup-release.txt"
+  grep -Eq '^[0-9a-f]{64}$' "$root/$marker"
+  git --git-dir=test.git show "hostinger:$marker" | cmp - "$root/$marker"
+done
 test -f .ssup-deploy/backups/*/themes/ssup-innovation/style.css
 grep -q previous .ssup-deploy/backups/*/plugins/ssup-core/ssup-core.php
 bash ssup-deploy.sh | grep 'SSUP current'
@@ -29,6 +35,7 @@ grep -q 'Unsafe destination' err
 test ! -f .ssup-deploy/current
 grep -qx untouched "$root/uploads/photo.jpg"
 grep -qx unrelated "$root/plugins/unrelated/hello.php"
+grep -qx original "$root/themes/unrelated/style.css"
 grep -qx preserved "$theme/extra-file.txt"
 test ! -e "$root/app"
-echo "PASS: copy, backup, unchanged commit, destination guard and unrelated files"
+echo "PASS: copy, package identifiers, backup, unchanged commit, destination guard and unrelated files"

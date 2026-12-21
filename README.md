@@ -31,16 +31,19 @@ Use `npm run dev` in `frontend` to rebuild assets when source files change.
 
 ## Hostinger
 
-Push to `main` to deploy. The [publish workflow](.github/workflows/hostinger.yml) builds the frontend, validates the packages and updates the `hostinger` branch when its contents change. A private cron job on the host checks this public release branch once a minute. The host needs no Node.js installation or GitHub credentials. Restrict write access to both branches to trusted maintainers.
+Push changes to the SSUP theme, plugin, frontend, packaging scripts or workflow on `main` to deploy. The [publish workflow](.github/workflows/hostinger.yml) builds and checks both packages and updates the public `hostinger` branch when their contents change. A separate GitHub Actions job connects over SSH to trigger the server script and checks the installed release commit. An SSH timeout triggers one retry on a fresh runner. Documentation-only changes skip deployment.
+
+There is no scheduled polling. The host needs Git, tar and PHP CLI. Restrict write access to both branches to trusted maintainers.
 
 **Keep hPanel Git auto-deployment off. Do not run Redeploy against the shared WP directory.** [Hostinger's Git guide](https://www.hostinger.com/support/1583302-how-to-deploy-a-git-repository-in-hostinger/) warns that Git deployment can delete unrelated files in its target. Deploying the entire `main` tree there also creates an unused nested WordPress directory.
 
 ### Server setup and recovery
 
 1. Install SSUP Core and SSUP Innovation once and back up the site. Upload [ssup-deploy.sh](scripts/ssup-deploy.sh) beside the domain's `public_html` folder. Keep the script and its state outside the web root.
-2. Schedule a custom [cron job](https://www.hostinger.com/support/1583465-how-to-set-up-a-cron-job-at-hostinger/) every minute (`* * * * *`) with `/bin/bash /home/ACCOUNT/domains/DOMAIN/ssup-deploy.sh`. Replace ACCOUNT and DOMAIN with the hosting account and site. The script requires Git, tar and PHP CLI. Replace the server copy manually when changing the deployment script itself.
-3. Verify the GitHub Actions run and the cron output. The deployed commit is in `.ssup-deploy/current` and successful changes appear in `.ssup-deploy/deploy.log`. To pause updates, disable this cron job.
-4. To roll back, revert the change on `main` and push. For manual recovery, pause the job first. Copies of replaced files are in `.ssup-deploy/backups/` outside the website. Check storage use periodically.
+2. Enable SSH and add a dedicated Ed25519 public key to the hosting account's `~/.ssh/authorized_keys`. Preserve existing entries. Prefix this key on the same line with `restrict,command="/bin/bash /home/ACCOUNT/domains/DOMAIN/ssup-deploy.sh"` and a space. Substitute the account and domain. Update the private server script manually when its code changes.
+3. Limit the GitHub environment `ssup-hostinger` to the `main` branch. Store the dedicated private key in `SSUP_SSH_KEY`, the SSH destination (`user@host`) in `SSUP_SSH_TARGET`, the port in `SSUP_SSH_PORT` and the verified Ed25519 known_hosts entry for `[host]:port` in `SSUP_SSH_KNOWN_HOSTS`. Check the server fingerprint against hPanel before trusting it. Remove any old SSUP deployment cron job.
+4. Check the Actions run for the release commit. The server keeps it in `.ssup-deploy/current` and logs updates to `.ssup-deploy/deploy.log`. Each deployed directory has an `ssup-release.txt` identifier derived from its file paths and Git blob IDs. Compare it with the same file on the `hostinger` branch to check which package the site serves.
+5. To retry, run **Publish SSUP to Hostinger** on `main` from Actions. To roll back, revert the source change on `main` and push. For manual recovery, disable the workflow and wait for active runs to finish. Copies of replaced files are in `.ssup-deploy/backups/` outside the website. Check storage use periodically.
 
 The job accepts regular files only in `themes/ssup-innovation/` and `plugins/ssup-core/`. It checks the build manifest before replacing changed files and installs the manifest last. It never mirrors or cleans the shared `wp-content` directory. Old assets and removed paths remain on the host for separate review. Database content, uploaded media and other plugins are outside this workflow.
 

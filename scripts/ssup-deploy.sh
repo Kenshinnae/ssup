@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install this file beside public_html, never inside it. Run with Bash from hPanel.
+# Install beside public_html, outside the web root. Run via a forced SSH command.
 set -euo pipefail
 umask 077
 export GIT_TERMINAL_PROMPT=0

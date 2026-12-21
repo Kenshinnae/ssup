@@ -1,5 +1,6 @@
 """Prepare the hostinger branch from committed releases or a clean CI build."""
 import argparse
+import hashlib
 import io
 import os
 import stat
@@ -29,6 +30,8 @@ content = Path("app/public/wp-content")
 selected = []
 for group, name, entry in [("themes", "ssup-innovation", "style.css"), ("plugins", "ssup-core", "ssup-core.php")]:
     release = f"releases/{name}.zip"
+    marker = f"{group}/{name}/ssup-release.txt"
+    entries = []
     archive = Path(release).read_bytes() if built else subprocess.check_output(["git", "show", f"{source}:{release}"])
     with zipfile.ZipFile(io.BytesIO(archive)) as package:
         if f"{name}/{entry}" not in package.namelist():
@@ -37,7 +40,7 @@ for group, name, entry in [("themes", "ssup-innovation", "style.css"), ("plugins
             if file.is_dir():
                 continue
             path = f"{group}/{file.filename}"
-            if (not path.startswith(f"{group}/{name}/") or ".." in Path(path).parts
+            if (path == marker or not path.startswith(f"{group}/{name}/") or ".." in Path(path).parts
                     or stat.S_ISLNK(file.external_attr >> 16) or (content / path).is_symlink()):
                 raise SystemExit(f"Unexpected release file: {path}")
             data = package.read(file)
@@ -46,7 +49,13 @@ for group, name, entry in [("themes", "ssup-innovation", "style.css"), ("plugins
             oid = git("hash-object", "-w", "--stdin", data=data)
             if not built and git("rev-parse", f"{source}:{content}/{path}") != oid:
                 raise SystemExit(f"Uncommitted release file: {path}")
-            selected.append(f"100644 blob {oid}\t{path}\0")
+            entries.append(f"100644 blob {oid}\t{path}\0")
+
+    # Expose a stable package identifier without publishing host or build information.
+    selected.extend(entries)
+    digest = hashlib.sha256("".join(sorted(entries)).encode()).hexdigest()
+    oid = git("hash-object", "-w", "--stdin", data=f"{digest}\n".encode())
+    selected.append(f"100644 blob {oid}\t{marker}\0")
 
 # Build a separate index without switching branches in the running Local site.
 with tempfile.TemporaryDirectory() as tmp:
