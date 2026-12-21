@@ -9,20 +9,24 @@ on:
       - 'frontend/**'
       - 'scripts/package-wordpress.mjs'
       - 'scripts/prepare-hostinger.py'
+      - '.github/workflows/hostinger.yml'
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: ssup-hostinger
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.release.outputs.revision }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -43,8 +47,40 @@ jobs:
           git fetch --no-tags --depth=1 origin refs/heads/hostinger:refs/remotes/origin/hostinger
           python3 scripts/prepare-hostinger.py --built
       - name: Publish the release if main is still current
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           git -c credential.helper='!gh auth git-credential' push origin hostinger:hostinger
+          echo "revision=$(git rev-parse refs/heads/hostinger)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: ssup-hostinger
+    steps:
+      - name: Trigger the restricted SSH command and verify the installed release
+        shell: bash
+        env:
+          REVISION: ${{ needs.publish.outputs.revision }}
+          SSH_TARGET: ${{ secrets.SSUP_SSH_TARGET }}
+          SSH_PORT: ${{ secrets.SSUP_SSH_PORT }}
+          DEPLOY_KEY: ${{ secrets.SSUP_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SSUP_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+          umask 077
+          keys=$(mktemp -d)
+          trap 'rm -rf -- "$keys"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$keys/id"
+          unset DEPLOY_KEY
+          printf '%s\n' "$KNOWN_HOSTS" > "$keys/known_hosts"
+          result=$(ssh -F /dev/null -nT -o BatchMode=yes -o IdentitiesOnly=yes -o IdentityAgent=none \
+            -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$keys/known_hosts" \
+            -o HostKeyAlgorithms=ssh-ed25519 -o ConnectTimeout=20 -o ConnectionAttempts=2 \
+            -i "$keys/id" -p "$SSH_PORT" -- "$SSH_TARGET" deploy-ssup)
+          printf '%s\n' "$result"
+          grep -Fq "SSUP deployed $REVISION (" <<< "$result" || grep -Fxq "SSUP current: $REVISION" <<< "$result"
