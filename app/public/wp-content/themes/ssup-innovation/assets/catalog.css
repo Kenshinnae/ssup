@@ -81,10 +81,18 @@
  .ss-profile .catalog-awards:has(article+article) .ss-heading {text-align:left}
  .ss-profile .catalog-prizes:has(article+article) {justify-content:flex-start}
 }
-/* Keep the contact action clear of the main text at every breakpoint. */
+/* Pin the tab to the viewport, above the card stack but below the header. */
 .ss-catalog .catalog-sales {
- position:absolute;z-index:3;top:80px;right:0;writing-mode:vertical-rl;transform:rotate(180deg);
- font:700 18px/23px var(--font);letter-spacing:0;gap:12px;width:48px;min-height:203px;border-radius:0 10px 10px 0;padding:16px 0
+ --tab-height:203px;--tab-gap:80px;--header-edge:calc(var(--header) + var(--wp-admin--admin-bar--height,0px));
+ position:fixed;z-index:12;right:0;writing-mode:vertical-rl;transform:rotate(180deg);
+ top:clamp(var(--header-edge) + 8px,var(--header-edge) + var(--tab-gap),100svh - var(--tab-height) - 12px);
+ font:700 18px/23px var(--font);letter-spacing:0;gap:12px;width:48px;min-height:var(--tab-height);border-radius:0 10px 10px 0;padding:16px 0
+}
+.ss-catalog:has(+ .sales-panel[open]) .catalog-sales {visibility:hidden}
+/* A transform on main would make the fixed tab jump after the entrance animation. */
+@media screen and (prefers-reduced-motion:no-preference) {
+ #main-content:has(>.catalog-sales) {animation-name:ss-detail-in}
+ @keyframes ss-detail-in {from {opacity:0;top:var(--ss-enter-y,18px)} to {top:0}}
 }
 .catalog-sales:before {content:"";width:24px;height:24px;background:url(icons/catalog-sales.svg) center/contain no-repeat;transform:rotate(90deg)}
 .ss-profile .catalog-sales[href]:hover {background:var(--ink);color:white}
@@ -187,7 +195,8 @@ html:has(.catalog-lightbox[open]) {overflow:hidden}
  .catalog-summary {display:block}
  .catalog-photo {aspect-ratio:1;min-height:0;width:100%;max-width:650px;margin:auto}
  .catalog-summary-copy {padding:48px var(--gutter)}
- .ss-catalog .catalog-sales {top:99px;font-size:16px;min-height:177px}
+ .ss-catalog .catalog-sales {--tab-gap:99px;--tab-height:177px;font-size:16px;width:44px}
+ .ss-catalog:has(>.catalog-sales) :is(.catalog-summary-copy,.catalog-copy,.tech-intro-copy) {padding-right:max(56px,var(--gutter))}
  .catalog-facts dl>div {padding:24px}
  .catalog-split {grid-template-columns:1fr 1fr}
  .catalog-copy {padding:48px var(--gutter)}

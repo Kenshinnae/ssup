@@ -2,6 +2,7 @@
 # database dumps, media uploads and backups in this workspace.
 /*
 !/.gitignore
+!/.github/
 !/README.md
 !/frontend/
 !/scripts/

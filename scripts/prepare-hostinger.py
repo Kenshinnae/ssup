@@ -1,6 +1,8 @@
-"""Prepare the local hostinger branch from the two committed WordPress releases."""
+"""Prepare the hostinger branch from committed releases or a clean CI build."""
+import argparse
 import io
 import os
+import stat
 from pathlib import Path
 import subprocess
 import tempfile
@@ -12,22 +14,22 @@ def git(*args, data=None, env=None):
 
 
 os.chdir(Path(__file__).resolve().parents[1])
-if git("branch", "--show-current") != "main" or git("status", "--porcelain"):
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--built", action="store_true", help="Use the freshly packaged working tree in CI")
+built = parser.parse_args().built
+if git("branch", "--show-current") != "main" or (not built and git("status", "--porcelain")):
     raise SystemExit("Commit the build on main before preparing the Hostinger branch.")
 if "branch refs/heads/hostinger" in git("worktree", "list", "--porcelain").splitlines():
     raise SystemExit("The hostinger branch is checked out in another worktree.")
 
 source = git("rev-parse", "HEAD")
 content = Path("app/public/wp-content")
-entries = {}
-for line in git("ls-tree", "-r", source + ":" + str(content)).splitlines():
-    meta, path = line.split("\t", 1)
-    entries[path] = meta
 
 # Use only files selected by the release packager. Keep tests and source assets out of wp-content.
 selected = []
 for group, name, entry in [("themes", "ssup-innovation", "style.css"), ("plugins", "ssup-core", "ssup-core.php")]:
-    archive = subprocess.check_output(["git", "show", f"{source}:releases/{name}.zip"])
+    release = f"releases/{name}.zip"
+    archive = Path(release).read_bytes() if built else subprocess.check_output(["git", "show", f"{source}:{release}"])
     with zipfile.ZipFile(io.BytesIO(archive)) as package:
         if f"{name}/{entry}" not in package.namelist():
             raise SystemExit(f"Missing entry point for {name}")
@@ -35,12 +37,16 @@ for group, name, entry in [("themes", "ssup-innovation", "style.css"), ("plugins
             if file.is_dir():
                 continue
             path = f"{group}/{file.filename}"
-            meta = entries.get(path, "")
-            if not path.startswith(f"{group}/{name}/") or not meta.startswith("100644 blob "):
+            if (not path.startswith(f"{group}/{name}/") or ".." in Path(path).parts
+                    or stat.S_ISLNK(file.external_attr >> 16) or (content / path).is_symlink()):
                 raise SystemExit(f"Unexpected release file: {path}")
-            if package.read(file) != (content / path).read_bytes():
+            data = package.read(file)
+            if data != (content / path).read_bytes():
                 raise SystemExit(f"Rebuild the release for {path}")
-            selected.append(f"{meta}\t{path}\0")
+            oid = git("hash-object", "-w", "--stdin", data=data)
+            if not built and git("rev-parse", f"{source}:{content}/{path}") != oid:
+                raise SystemExit(f"Uncommitted release file: {path}")
+            selected.append(f"100644 blob {oid}\t{path}\0")
 
 # Build a separate index without switching branches in the running Local site.
 with tempfile.TemporaryDirectory() as tmp:
