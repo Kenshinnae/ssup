@@ -1,0 +1,50 @@
+name: Publish SSUP to Hostinger
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/public/wp-content/themes/ssup-innovation/**'
+      - 'app/public/wp-content/plugins/ssup-core/**'
+      - 'frontend/**'
+      - 'scripts/package-wordpress.mjs'
+      - 'scripts/prepare-hostinger.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ssup-hostinger
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+      - name: Build and test both archives
+        working-directory: frontend
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run package
+          find ../app/public/wp-content/{themes/ssup-innovation,plugins/ssup-core} -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Prepare the two WordPress directories
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --no-tags --depth=1 origin refs/heads/hostinger:refs/remotes/origin/hostinger
+          python3 scripts/prepare-hostinger.py --built
+      - name: Publish the release if main is still current
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          git -c credential.helper='!gh auth git-credential' push origin hostinger:hostinger
