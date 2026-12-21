@@ -1,0 +1,142 @@
+/* Feedback • Science & Technology. Reuse the site's hero, statistics, Swiper and awards. */
+.tech-index .ss-hero .ss-overlay > * {max-width:650px}
+.tech-index .ss-hero .ss-overlay {position:relative;top:14px}
+.tech-index :is(.ss-hero,.catalog-awards) .ss-eyebrow {text-transform:uppercase}
+.tech-index .ss-hero:before {
+ background:linear-gradient(90deg,#00000080,#00000072 18.55%,#0000005d 30.17%,#0000003c 42.2%,transparent 55.1%)
+}
+.tech-index .ss-hero .ss-lead {margin-top:24px;font-size:22px}
+.tech-index .ss-science,.tech-platforms {background:var(--mist)}
+.tech-index .ss-science:has(+.tech-platforms) {padding-bottom:0}
+.tech-index .ss-science+.tech-platforms {padding-top:80px}
+.tech-index .ss-group {display:block}
+.tech-index .ss-science .ss-carousel {
+ width:100%;margin:0;border-radius:var(--radius);box-shadow:0 4px 20px #0000001a
+}
+.tech-index .ss-science .swiper-slide {grid-template-columns:618fr 682fr}
+@media (min-width:961px) {
+ /* Clear the height Swiper measured for the stacked layout on rotation. */
+ .tech-index .ss-science .swiper-wrapper {height:auto!important}
+}
+.tech-index .ss-science-info {padding:64px 32px}
+.tech-index .ss-science-info>p {max-width:none;letter-spacing:0}
+.tech-index .ss-benefits {padding-right:0}
+.tech-index .ss-related,.tech-index .ss-related-header {margin-right:32px}
+.tech-index .ss-related-header:before {right:-32px}
+.tech-index .ss-controls [data-prev] {left:24px}
+.tech-index .ss-controls [data-next] {right:24px}
+.tech-index .ss-science .ss-controls button {top:45.7%}
+.tech-image {display:block;position:relative;overflow:hidden;background:var(--pale)}
+.tech-image img {width:100%;height:100%;object-fit:cover;object-position:var(--focus) center}
+.tech-image.tint-mint {background:#c2dddd}
+.tech-image.tint-green {background:var(--teal)}
+.tech-image:is(.tint-mint,.tint-green) img {opacity:.9}
+
+.tech-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:80px min(5.556vw,80px)}
+.tech-grid article {min-width:0;display:flex;flex-direction:column;align-items:start}
+.tech-grid .tech-image {width:100%;aspect-ratio:1;border-radius:var(--radius);margin-bottom:24px}
+.tech-grid h2,.tech-grid article>span {font-size:22px;line-height:28px}
+.tech-grid article>span {color:var(--teal)}
+.tech-grid p {margin:8px 0 16px;color:var(--muted)}
+.tech-grid .ss-text {margin-top:auto;min-height:28px;align-items:start}
+.tech-grid h2 a {transition:color .25s}
+.tech-grid h2 a:is(:hover,:focus-visible) {color:var(--teal)}
+.tech-index .catalog-awards .ss-title {color:var(--ink)}
+.tech-index .catalog-awards .ss-text {text-decoration:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ .tech-image img {transition:scale .65s var(--ease)}
+ .tech-image:hover img {scale:1.045}
+}
+
+/* Shared detail template */
+.tech-intro {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;overflow-wrap:anywhere}
+.tech-cover {aspect-ratio:1;overflow:hidden;background:#c2dddd}
+.tech-cover img {width:100%;height:100%;object-fit:cover;object-position:62.63% center;opacity:.9}
+.tech-intro-copy {padding:var(--space) max(70px,(100vw - var(--wide))/2) var(--space) 48px;font-size:22px}
+.tech-intro-copy:only-child {grid-column:1/-1;padding-left:max(var(--gutter),(100vw - var(--wide))/2)}
+.tech-intro-copy>span {font:500 22px/28px var(--display)}
+.tech-intro-copy .ss-title,.tech-strengths :is(.ss-title,h3) {color:var(--teal)}
+.tech-intro-copy>p {margin-top:12px;color:#222}
+.tech-overview {background:var(--ink);color:white}
+.tech-overview .ss-wrap {max-width:1040px}
+.tech-overview .ss-lead {color:inherit;text-align:left;margin-top:12px}
+.tech-overview .ss-actions:empty {display:none}
+.tech-overview .ss-player {box-shadow:none}
+.tech-strengths .ss-wrap {display:grid;grid-template-columns:540fr 530fr;align-items:center;gap:min(6.667vw,96px);max-width:1166px}
+/* Keep the text in the last column even when no picture is supplied. */
+.tech-strengths .ss-wrap>div:only-child {grid-column:-2/-1}
+.tech-strengths img {width:100%;aspect-ratio:540/458;height:auto;object-fit:cover;border-radius:var(--radius)}
+.tech-strengths ul {position:relative;list-style:none;padding:16px 0 0;margin:16px 0 0}
+.tech-strengths ul:before {content:"";position:absolute;inset:0 0 auto;height:1px;background:#c4c4c4;transform:scaleY(.5)}
+.tech-strengths li {position:relative;padding-left:28px}
+.tech-strengths li+li {margin-top:16px}
+.tech-strengths li:before {content:"";width:16px;height:16px;position:absolute;top:0;left:0;background:var(--teal);mask:url('@assets/icons/plus.svg') center/contain no-repeat}
+.tech-strengths li h3 {font:700 16px/20px var(--font)}
+.tech-strengths li h3+p {margin-top:8px}
+.tech-detail .catalog-cards .ss-heading {text-align:left}
+.tech-detail .catalog-cards {padding-bottom:calc(var(--space) + 32px)}
+.tech-detail .catalog-sales[href]:hover {background:var(--ink);color:white}
+
+@media (min-width:961px) and (max-width:1399px) {
+ .tech-index .ss-related a {position:relative;font-size:14px}
+ .tech-index .ss-related .featured-star {position:absolute;top:14px;right:14px}
+}
+@media (min-width:1210px) {
+ .tech-detail .catalog-cards:has(.swiper-slide:last-child:nth-child(-n+3)) .ss-heading {text-align:center}
+}
+@media (min-width:961px) and (max-width:1250px) {
+ .tech-index .ss-science-info {padding:40px 24px}
+ .tech-index .ss-benefits {column-gap:12px;padding-right:36px}
+ .tech-index .ss-related,.tech-index .ss-related-header {margin-right:0}
+ .tech-index .ss-related-header:before {right:0}
+ .tech-index .ss-science .ss-controls button {top:50%}
+ .tech-index .ss-science .ss-controls [data-next] {right:8px}
+ .tech-index .ss-related {gap:10px}
+ .tech-intro-copy .ss-title {font-size:3.25vw}
+}
+@media (max-width:960px) {
+ .tech-index .ss-hero .ss-overlay {top:auto;max-width:560px}
+ .tech-index .ss-hero:before {background:linear-gradient(90deg,#0006,#0002)}
+ .tech-index .ss-science+.tech-platforms {padding-top:48px}
+ .tech-index .ss-science .ss-wrap {max-width:540px}
+ .tech-index .ss-science .ss-carousel {overflow:visible;background:none;box-shadow:none;clip-path:inset(-32px -16px)}
+ .tech-index .ss-science .swiper-slide {background:var(--ink);border-radius:var(--radius);box-shadow:0 4px 20px #0000001a;overflow:hidden}
+ .tech-index .ss-science-info {padding:32px 16px}
+ .tech-index .ss-lab-photo {width:100%;height:auto;aspect-ratio:1}
+ /* The square mobile crop shows 80.68% of the landscape photograph's height. */
+ .tech-index .ss-lab-photo.is-landscape img {
+  width:123.95%;height:123.95%;max-width:none;top:-22.36%;left:calc(var(--focus) * -.2395)
+ }
+ .tech-index .ss-science .ss-controls button {top:min(540px,100vw - 2 * var(--gutter))}
+ .tech-index .ss-controls [data-prev] {left:-12px}
+ .tech-index .ss-controls [data-next] {right:-12px}
+ .tech-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px}
+ .tech-intro {display:block}
+ .tech-cover {max-width:650px;margin-inline:auto}
+ .tech-intro-copy,.tech-intro-copy:only-child {padding:48px var(--gutter);max-width:calc(650px + var(--gutter)*2);margin:auto}
+ .tech-strengths .ss-wrap {grid-template-columns:minmax(0,1fr);gap:48px;max-width:650px}
+ .tech-detail .catalog-cards .ss-heading {text-align:center}
+ .tech-detail .catalog-cards {padding-bottom:var(--space)}
+}
+@media (max-width:700px) {
+ .tech-index .ss-hero .ss-overlay {max-width:440px}
+ .tech-index .ss-hero .ss-lead {margin-top:12px;font-size:14px}
+ .tech-index .ss-hero:before {background:linear-gradient(90deg,#0005,#0001),linear-gradient(0deg,transparent 25%,#0b142944 50%,transparent 75%)}
+ .tech-grid {grid-template-columns:minmax(0,1fr);gap:32px;max-width:540px}
+ .tech-grid article:nth-child(3n+4) {margin-top:16px}
+ .tech-index .catalog-prizes {padding-top:37px}
+ .tech-index .catalog-awards .ss-wrap {padding-bottom:37px}
+ .tech-intro-copy>p {line-height:1.26}
+ .tech-overview .ss-player img[width="70"] {width:48px;height:48px}
+ .tech-detail .ss-ingredients .card-title-row h3 {font-size:22px;line-height:1.25}
+ .tech-detail .ss-ingredients .ss-controls {margin:0}
+ .tech-detail .ss-ingredients .swiper {clip-path:inset(0 -10px -32px 0)}
+ .tech-detail .ss-ingredients .ss-dots {position:absolute;bottom:-32px;left:50%;transform:translateX(-50%)}
+}
+@media (max-width:609px) {
+ .tech-detail .ss-ingredients .swiper-slide:not(:only-child) {width:100%}
+}
+@media (max-width:359px) {
+ .tech-index .ss-science h3 {font-size:19px}
+ .tech-intro-copy .ss-title {font-size:25px}
+}

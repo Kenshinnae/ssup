@@ -1,0 +1,37 @@
+.ss-page-title {padding-block:var(--space) 0}
+.ss-home .ss-page-title {margin-inline:auto}
+.ss-standard .ss-title {color:var(--teal)}
+.ss-standard-copy > * + * {margin-top:24px}
+.ss-standard-copy:empty {display:none}
+.ss-rich {font:400 18px/1.6 var(--font);color:var(--ink);overflow-wrap:anywhere}
+.ss-rich > * + * {margin-top:1em}
+.ss-rich a {color:#126f64;text-decoration:underline}
+.standard-text .ss-wrap,.standard-media:not(.has-picture) .ss-wrap {max-width:840px}
+.standard-media.has-picture .ss-wrap {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,88px);align-items:center}
+.standard-media img {width:100%;height:auto;border-radius:var(--radius)}
+.standard-media.image-first img {order:-1}
+.standard-cta {background:var(--pale);text-align:center}
+.standard-cta .ss-title {color:var(--ink)}
+.standard-cta .ss-wrap {max-width:900px}
+.ss-photo-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.ss-standard-copy:not(:empty) + .ss-photo-grid {margin-top:32px}
+.ss-photo-grid a {display:block;overflow:hidden;border-radius:var(--radius);cursor:zoom-in}
+.ss-photo-grid img {display:block;width:100%;aspect-ratio:4/3;object-fit:cover;height:auto}
+.ss-lightbox {padding:0;border:0;background:transparent;color:white;max-width:94vw;max-height:94dvh;text-align:center;margin:auto}
+.ss-lightbox::backdrop {background:#0b1429ed}
+.ss-lightbox img {display:block;max-width:90vw;max-height:74dvh;object-fit:contain;margin:auto;border-radius:12px}
+.ss-lightbox button {border:0;background:white;color:var(--ink);width:44px;height:44px;border-radius:50%;font:26px/1 var(--font);cursor:pointer}
+.ss-lightbox nav {display:flex;gap:14px;align-items:center;justify-content:center;margin-top:14px}
+.ss-lightbox p {margin:10px auto;max-width:660px}
+.ss-lightbox p:empty {display:none}
+html:has(.ss-lightbox[open]) {overflow:hidden}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ .ss-photo-grid img {transition:transform .45s var(--ease)}
+ .ss-photo-grid a:hover img {transform:scale(1.05)}
+}
+@media(max-width:700px) {
+ .standard-media.has-picture .ss-wrap {grid-template-columns:minmax(0,1fr)}
+ .standard-media img {order:-1}
+ .ss-photo-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ss-rich {font-size:16px}
+}

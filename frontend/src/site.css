@@ -1,0 +1,50 @@
+/* Opt in to utilities without applying a reset to Gutenberg or plugin markup. */
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(tw) source(none);
+@import "@assets/theme.css";
+@import "@assets/system.css";
+
+@source "../../app/public/wp-content/themes/ssup-innovation/*.php";
+@source "../../app/public/wp-content/themes/ssup-innovation/template-parts/**/*.php";
+@source "./*.jsx";
+
+/* The values originate in theme.json, shared by the editor and the frontend. */
+@theme inline {
+  --color-navy: var(--ink);
+  --color-teal: var(--teal);
+  --color-forest: var(--teal-dark);
+  --color-mint: var(--pale);
+  --color-mist: var(--mist);
+  --font-display: var(--display);
+  --font-body: var(--font);
+  --spacing-section: var(--space);
+  --radius-panel: var(--radius);
+  --container-site: var(--wide);
+}
+
+.general-page article h1 a:is(:hover, :focus-visible) {
+  color: var(--teal);
+}
+
+/* Keep the native picker and reserve the same space for its chevron in every form. */
+form select:not([multiple], [size]:not([size="1"])),
+.ss-finder .sort-label select,
+.ss-form .fluentform form select.ff-el-form-control:not([multiple], [size]:not([size="1"])) {
+  appearance: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' stroke='%230b1429' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+}
+@media (forced-colors: active) {
+  form select:not([multiple], [size]:not([size="1"])),
+  .ss-finder .sort-label select,
+  .ss-form .fluentform form select.ff-el-form-control:not([multiple], [size]:not([size="1"])) {
+    appearance: auto;
+    background-image: none;
+    padding-right: 8px;
+  }
+}

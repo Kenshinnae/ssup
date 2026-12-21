@@ -1,0 +1,163 @@
+[
+  {
+    "acf_fc_layout": "about_hero",
+    "eyebrow": "About SSUP R&I",
+    "heading": "Where Beauty\nInnovation Begins",
+    "image": "cover"
+  },
+  {
+    "acf_fc_layout": "about_vision",
+    "heading": "Vision & Mission",
+    "description": "To be a world-class research unit that creates and commercializes innovative, distinctive active ingredients, formulation technologies and evaluation methodologies that improve the quality and efficacy of cosmetic products — superior to our competitors and beyond customers’ expectations."
+  },
+  {
+    "acf_fc_layout": "about_film",
+    "video": "research",
+    "image": "poster"
+  },
+  {
+    "acf_fc_layout": "about_awards",
+    "eyebrow": "Award-winning research",
+    "heading": "Awards & Recognition",
+    "description": "Honours in 2026 for ingredients and technologies developed at SSUP R&I.",
+    "prizes": [
+      {
+        "uid": "taiwan-silver",
+        "added_order": 6,
+        "title": "Taiwan Innotech Expo 2026",
+        "short_label": "Silver Medal Award for GreenPhyto-Extraction Technology™",
+        "logo": "taiwan",
+        "caption": "Silver Medal Award in Biochemistry & Medicine for GreenPhyto-Extraction Technology™."
+      },
+      {
+        "uid": "bsb-environment",
+        "added_order": 5,
+        "title": "BSB Innovation Award® 2026",
+        "short_label": "1st Prize · Environment (Raw Materials)",
+        "logo": "prize-one",
+        "caption": "1st Prize in Environment (Raw Materials) for Oriental Orchid PDRN™."
+      },
+      {
+        "uid": "intarg",
+        "added_order": 4,
+        "title": "INTARG 2026",
+        "short_label": "Gold Medal · High TRL Award Oriental Orchid BioFerment™",
+        "logo": "intarg",
+        "caption": "Gold Medal and High TRL Award for cosmetic product innovation with a Thai orchid extract. Contest held 2–3 June 2026, Katowice, Poland."
+      },
+      {
+        "uid": "taiwan-kipa",
+        "added_order": 3,
+        "title": "Taiwan Innotech Expo 2026",
+        "short_label": "KIPA Special Prize · GreenPhyto-Extraction Technology™",
+        "logo": "taiwan",
+        "caption": "KIPA Special Prize for the best international invention, awarded to GreenPhyto-Extraction Technology™."
+      },
+      {
+        "uid": "bsb-concept",
+        "added_order": 2,
+        "title": "BSB Innovation Award® 2026",
+        "short_label": "2nd Prize · Most Innovative Applied Concept",
+        "logo": "prize-two",
+        "caption": "2nd Prize in Most Innovative Applied Concept (Raw Materials) for Oriental Orchid PDRN™."
+      },
+      {
+        "uid": "national",
+        "added_order": 1,
+        "title": "National Research Expo 2026",
+        "short_label": "Honored by the Deputy Prime Minister IBHS research",
+        "logo": "expo",
+        "caption": "Honored by the Deputy Prime Minister IBHS research"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "about_team",
+    "display_title": "Our Team",
+    "image": "team",
+    "eyebrow": "SSUP R&I",
+    "heading": "Our team",
+    "description": "The people behind the research.",
+    "teams": [
+      {
+        "heading": "Advanced Technology Research",
+        "description": "Colloid and surface science and nanotechnology: distinctive ingredients, emulsification technology and skin delivery systems.",
+        "icon": "molecule",
+        "color": "#000000",
+        "image": "lab"
+      },
+      {
+        "heading": "Phytochemical Research",
+        "description": "High-quality actives from botanical sources, using green technology including plant tissue culture.",
+        "icon": "leaf",
+        "color": "#626f56"
+      },
+      {
+        "heading": "Cosmetic Biotechnology Research",
+        "description": "White technology: functional cosmetic ingredients made through biological processes with microorganisms, enzymes and plants.",
+        "icon": "dna",
+        "color": "#38616b"
+      },
+      {
+        "heading": "Application Research",
+        "description": "Formulation expertise for skincare, sun care, hair care, personal care, perfumery and colour cosmetics.",
+        "icon": "beaker",
+        "color": "#279989"
+      },
+      {
+        "heading": "Bioscience Research",
+        "description": "Evaluates the biological activity, quality and safety of extracts and the products made from them.",
+        "icon": "microscope",
+        "color": "#92685f"
+      },
+      {
+        "heading": "Product Evaluation Research",
+        "description": "Testing of cosmetic products for chemical composition, safety and efficacy.",
+        "icon": "secure",
+        "color": "#9f7150"
+      },
+      {
+        "heading": "Packaging Research",
+        "description": "Compatibility programs for each packaging material and formulation, plus guidance on choosing packaging.",
+        "icon": "recycle",
+        "color": "#7e724e"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "about_history",
+    "story_heading": "Our Story",
+    "description": "For over four decades we have built our research and innovation skills to stand alongside global cosmetics companies — through foreign and local consultants, joint research programs and technology transfer from our business partners.",
+    "watermark": "1984",
+    "milestones": [
+      {
+        "year": "1984",
+        "description": "First factory & R&D lab established in Bangplee",
+        "image": "factory",
+        "position": "above"
+      },
+      {
+        "year": "2013-14",
+        "description": "CyPA™ development & Givaudan collaboration",
+        "image": "cypa",
+        "position": "below"
+      },
+      {
+        "year": "2017",
+        "description": "R&D Center achieves ISO 9001:2015",
+        "image": "center",
+        "position": "below"
+      },
+      {
+        "year": "2021",
+        "description": "Clean Formulation Guidelines established",
+        "image": "guidelines",
+        "position": "above"
+      }
+    ]
+  },
+  {
+    "acf_fc_layout": "about_partners",
+    "heading": "Our Trusted Partners"
+  }
+]

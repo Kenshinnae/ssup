@@ -1,0 +1,100 @@
+/* Keep the server grid in flow to reserve the previous result height during a request. */
+.finder-items {position:relative}
+.ss-finder .finder-loading #results-heading {color:transparent;position:relative}
+.finder-loading #results-heading:after {
+    content:"";position:absolute;left:0;top:12.5%;height:75%;width:min(90%,175px);border-radius:20px;background:#d8e7e5
+}
+.finder-loading .finder-items > :not(.finder-skeleton),
+.finder-loading .pagination {visibility:hidden}
+.finder-loading .empty-state {display:none}
+.finder-skeleton {position:absolute;inset:0;grid-auto-rows:minmax(0,1fr);pointer-events:none}
+.empty-state + .finder-skeleton {position:static;grid-auto-rows:auto}
+.skeleton-card {
+    position:relative;display:flex;flex-direction:column;min-width:0;
+    padding:16px;border-radius:28px;background:white;box-shadow:0 3px 5px #00000012;overflow:hidden
+}
+.skeleton-card span {display:block;background:#e8f0ef;border-radius:24px}
+.skeleton-card .skeleton-image {aspect-ratio:1;width:100%;border-radius:20px;background:#eaf2f1}
+.skeleton-card .skeleton-title {margin:20px 0 10px;height:21px;width:84%;background:#d8e7e5}
+.skeleton-line {width:96%;height:13px;margin-top:7px}
+.skeleton-line + .skeleton-line {width:65%}
+.skeleton-tags,.skeleton-actions {display:flex;align-items:center;gap:6px}
+.skeleton-tags {margin:16px 0}
+.skeleton-tags span {width:34%;height:30px}
+.skeleton-actions {margin-top:auto;justify-content:space-between;padding-top:15px;border-top:1px solid #e5eeed}
+.skeleton-actions span {width:32%;height:12px}
+.skeleton-actions span:last-child {width:52%;height:44px;background:#d8e7e5}
+@media (max-width:1120px) {
+    .empty-state + .finder-skeleton .skeleton-card:nth-child(3) {display:none}
+}
+@media (max-width:700px) {
+    .skeleton-card {padding:12px}
+}
+@media (max-width:631px) {
+    .empty-state + .finder-skeleton .skeleton-card:nth-child(2) {display:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+    .skeleton-card:after {
+        content:"";position:absolute;inset:0;
+        background:linear-gradient(105deg,transparent 20%,#ffffffad 50%,transparent 80%);
+        animation:finder-shimmer 1.5s ease-in-out infinite
+    }
+    @keyframes finder-shimmer {from {transform:translateX(-100%)} to {transform:translateX(100%)}}
+}
+
+.filter-actions,.finder-heading .filter-close {display:none}
+.finder-modal-open,.finder-modal-open body {overflow:hidden;overscroll-behavior:none}
+.filter-dialog[open] {
+    position:fixed;inset:0;margin:0;max-width:none;max-height:none;width:100%;
+    height:100vh;height:100dvh;padding:0;border:0;color:var(--ink);background:white;overflow:hidden
+}
+.filter-dialog::backdrop {background:#0b14294d}
+.finder-enhanced .filter-dialog[open] .finder-sidebar {
+    display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:static;height:100%;margin:0;
+    padding:env(safe-area-inset-top) 0 0;border:0;border-radius:0
+}
+.ss-finder .filter-dialog .finder-heading {
+    min-height:80px;padding:12px 16px;margin:0;border-bottom:1px solid var(--line)
+}
+.ss-finder .filter-dialog .finder-heading h2 {font:600 22px/1.25 var(--display)}
+.filter-dialog .reset-link {display:none}
+.filter-dialog button {border:0;cursor:pointer}
+.filter-dialog .filter-close {
+    display:grid;place-items:center;margin-right:-6px;width:44px;height:44px;
+    font:400 32px/1 var(--font);color:var(--ink);background:transparent
+}
+.filter-dialog #finder-form {overflow-y:auto;overscroll-behavior:contain;padding:24px 16px;scroll-padding-top:16px}
+.filter-dialog .filter-option {padding:8px 0;margin:0;align-items:flex-start}
+.filter-dialog .filter-option input {margin:0}
+.filter-dialog .filter-group summary {min-height:28px;align-items:center}
+.filter-dialog .filter-options {padding-top:12px}
+.filter-dialog .filter-actions {
+    display:flex;align-items:stretch;background:var(--ink);color:white;min-height:56px;
+    padding:0 0 env(safe-area-inset-bottom);box-shadow:0 -4px 20px #0b142910
+}
+.filter-dialog .filter-actions button {background:transparent;color:inherit;padding:0 22px;min-height:56px}
+.filter-dialog .filter-clear {font:500 15px var(--font);text-decoration:underline;text-underline-offset:4px}
+.filter-dialog .filter-apply {flex:1;border-left:1px solid #ffffff38;font:600 20px var(--display)}
+.filter-apply output:not(:empty) {display:inline-block;border-radius:50px;padding:4px 9px;background:#ffffff24;font:500 14px var(--font);vertical-align:middle}
+.filter-dialog button:focus-visible {box-shadow:inset 0 0 0 3px var(--teal)}
+@media(prefers-reduced-motion:no-preference){
+    .filter-dialog[open]{animation:filter-entry .26s var(--ease)}
+    @keyframes filter-entry {from{opacity:.35;transform:translateY(24px)}}
+}
+@media(max-width:760px) {
+    .finder-enhanced .ss-finder .finder-results {display:flex;flex-direction:column;clear:both}
+    .finder-enhanced .ss-finder .results-heading {display:contents}
+    .finder-enhanced .ss-finder .sort-label {order:-3;min-height:68px;margin-top:-68px;align-self:flex-end;justify-content:space-between;gap:6px;font-size:16px}
+    .finder-enhanced .ss-finder select {width:180px;font-size:14px;min-height:40px}
+    .ss-finder .ss-ingredients .card-title-row h3 {line-height:1.25}
+    .finder-enhanced .ss-finder .active-filters {order:-2;margin:24px 0;padding:18px 0 0;border-top:1px solid var(--line);border-bottom:none;min-height:0}
+    .finder-enhanced .ss-finder .active-label {flex:1 1 50%;margin:0;min-height:34px;display:flex;align-items:center}
+    .finder-enhanced .ss-finder .clear-all {order:-1;min-height:34px;display:flex;align-items:center}
+    .finder-enhanced .ss-finder .active-filters:has(.active-chip)::after {content:"";order:-1;flex-basis:100%;height:0}
+    .finder-enhanced .ss-finder .active-label {order:-2}
+    .finder-enhanced .ss-finder .active-chip:first-of-type {margin-left:0}
+    .finder-enhanced .ss-finder #results-heading {order:-1;flex:auto;align-self:center;margin:0 0 24px;font:600 18px/1.25 var(--display)}
+    .finder-enhanced .ss-finder #finder-toggle {min-height:50px;margin-top:18px;padding:0 18px;min-width:90px;font-size:16px;font-weight:700}
+    .finder-enhanced .ss-finder .pagination {margin-inline:auto}
+}
+@media(max-width:355px){.finder-enhanced .ss-finder select{max-width:170px;font-size:13px}}

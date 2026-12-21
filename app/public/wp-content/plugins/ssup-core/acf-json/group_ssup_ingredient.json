@@ -1,0 +1,254 @@
+{
+    "key": "group_ssup_ingredient",
+    "title": "Ingredient details",
+    "fields": [
+        {
+            "key": "field_ssup_short_description",
+            "label": "Short description",
+            "name": "ssup_short_description",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "A short summary displayed on the ingredient card. Plain text, up to 280 characters.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "rows": 3,
+            "new_lines": "",
+            "maxlength": 280,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_ssup_featured",
+            "label": "Featured ingredient",
+            "name": "ssup_featured",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "ui": 1,
+            "default_value": 0,
+            "message": "Display a star on this ingredient card",
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_ssup_taxonomy_tab",
+            "label": "Finder categories",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_ssup_function_terms",
+            "label": "Function",
+            "name": "ssup_function_terms",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "Select every applicable category. Pending categories remain unavailable on the public Finder.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "ssup_function",
+            "field_type": "checkbox",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "multiple": 1,
+            "allow_null": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_ssup_technology_terms",
+            "label": "Technologies",
+            "name": "ssup_technology_terms",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "Select every applicable category. Pending categories remain unavailable on the public Finder.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "ssup_technology",
+            "field_type": "checkbox",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "multiple": 1,
+            "allow_null": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_ssup_platform_terms",
+            "label": "Platforms",
+            "name": "ssup_platform_terms",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "Select every applicable category. Pending categories remain unavailable on the public Finder.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "ssup_platform",
+            "field_type": "checkbox",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "multiple": 1,
+            "allow_null": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_ssup_origin_terms",
+            "label": "Source &amp; origin",
+            "name": "ssup_origin_terms",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "Select every applicable category. Pending categories remain unavailable on the public Finder.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "ssup_origin",
+            "field_type": "checkbox",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "multiple": 1,
+            "allow_null": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_ssup_recognition_terms",
+            "label": "Certifications &amp; Awards",
+            "name": "ssup_recognition_terms",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "Select every applicable category. Pending categories remain unavailable on the public Finder.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "ssup_recognition",
+            "field_type": "checkbox",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "multiple": 1,
+            "allow_null": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_ssup_application_terms",
+            "label": "Application",
+            "name": "ssup_application_terms",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "Select every applicable category. Pending categories remain unavailable on the public Finder.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "ssup_application",
+            "field_type": "checkbox",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "multiple": 1,
+            "allow_null": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_ssup_physical_form_terms",
+            "label": "Physical form",
+            "name": "ssup_physical_form_terms",
+            "aria-label": "",
+            "type": "taxonomy",
+            "instructions": "Select every applicable category. Pending categories remain unavailable on the public Finder.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "ssup_physical_form",
+            "field_type": "checkbox",
+            "add_term": 0,
+            "save_terms": 1,
+            "load_terms": 1,
+            "return_format": "id",
+            "multiple": 1,
+            "allow_null": 0,
+            "bidirectional_target": []
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "ssup_ingredient"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1794460075
+}

@@ -1,0 +1,46 @@
+# Track SSUP project files only. Local also stores WordPress, configuration,
+# database dumps, media uploads and backups in this workspace.
+/*
+!/.gitignore
+!/README.md
+!/frontend/
+!/scripts/
+!/releases/
+/releases/*
+!/releases/ssup-core.zip
+!/releases/ssup-innovation.zip
+!/releases/ssup-fluent-forms.json
+
+# The test and preview scripts use this route list. Keep local review captures private.
+!/docs/
+/docs/*
+!/docs/feedback/
+/docs/feedback/*
+!/docs/feedback/index.html
+
+!/app/
+/app/*
+!/app/public/
+/app/public/*
+!/app/public/wp-content/
+/app/public/wp-content/*
+!/app/public/wp-content/themes/
+/app/public/wp-content/themes/*
+!/app/public/wp-content/themes/ssup-innovation/
+!/app/public/wp-content/plugins/
+/app/public/wp-content/plugins/*
+!/app/public/wp-content/plugins/ssup-core/
+
+.DS_Store
+node_modules/
+.env
+.env.*
+.npmrc
+*.log
+*.sql
+*.sql.gz
+*.wpress
+*.pem
+*.key
+*.p12
+__pycache__/

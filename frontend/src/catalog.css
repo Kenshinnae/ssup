@@ -1,0 +1,27 @@
+@import "@assets/catalog.css";
+
+/* Only the track changes on phones. Keep each template's medallion and typography. */
+.prize-rail {width:100%;min-width:0}
+.prize-rail .catalog-prizes {margin-inline:auto}
+@media(max-width:700px) {
+ .catalog-awards .ss-title {color:var(--ink)}
+ .catalog-awards .ss-wrap {grid-template-columns:minmax(0,1fr)}
+ .catalog-awards .prize-rail {
+  --prize-width:min(66.66667vw,280px);
+  width:calc(100% + 2 * var(--gutter));margin:-12px 0;padding-block:12px
+ }
+ .catalog-awards .prize-rail .catalog-prizes {flex-wrap:nowrap;justify-content:flex-start;gap:0}
+ .catalog-awards .prize-rail article {width:var(--prize-width);height:auto;flex:none}
+ /* The next medal peeks in without clipped text at either edge. */
+ .prize-rail.swiper-initialized article:not(.swiper-slide-active) :is(h3,p) {opacity:0}
+ .prize-rail:focus-visible .swiper-slide-active .prize-logo {box-shadow:0 4px 16px #187a6f40}
+ @media(prefers-reduced-motion:no-preference) {
+  .prize-rail.swiper-initialized :is(h3,p) {transition:opacity .25s var(--ease)}
+ }
+ /* Native swipe and centered end stops without JavaScript. */
+ .catalog-awards .prize-rail:not(.swiper) .catalog-prizes {
+  overflow-x:auto;scroll-snap-type:x mandatory;gap:24px;scrollbar-width:none;
+  padding:12px calc((100% - var(--prize-width))/2);margin-block:-12px
+ }
+ .prize-rail:not(.swiper) article {scroll-snap-align:center}
+}

@@ -1,0 +1,29 @@
+/* These selectors apply only to SSUP's own taxonomy fields, including generated fields. */
+.ssup-taxonomy-card,.ssup-taxonomy-card *{box-sizing:border-box}
+.acf-postbox:has(.ssup-taxonomy-card){container:ssup-picker / inline-size}
+.acf-fields:has(>.ssup-taxonomy-card){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px;background:#f5f8f8}
+.acf-fields:has(>.ssup-taxonomy-card)::before,.acf-fields:has(>.ssup-taxonomy-card)::after{display:none}
+.acf-fields:has(>.ssup-taxonomy-card)>:not(.ssup-taxonomy-card){grid-column:1/-1;width:auto!important;float:none!important;margin:0}
+.acf-fields>.acf-field.ssup-taxonomy-card{width:auto!important;float:none!important;clear:none!important;min-width:0;margin:0!important;padding:16px;border:1px solid #d6e0e1!important;border-radius:8px;background:#fff;align-self:stretch}
+.acf-fields>.ssup-taxonomy-card>.acf-label{margin:0 0 12px}
+.acf-fields>.ssup-taxonomy-card>.acf-label label{font-size:15px;font-weight:600;color:#183b40;margin:0}
+.ssup-taxonomy-card .ssup-picker-group{font-size:11px;color:#60787b;line-height:1.4;margin:-5px 0 10px}
+.ssup-taxonomy-card .ssup-picker-tools{display:none;align-items:center;gap:8px;margin-bottom:12px}
+.ssup-taxonomy-card.is-enhanced .ssup-picker-tools{display:flex}
+.ssup-taxonomy-card .ssup-picker-search{min-width:0;flex:1;width:100%;height:34px;border:1px solid #c4d2d3;border-radius:5px;font-size:13px;padding:4px 9px;box-shadow:none}
+.ssup-taxonomy-card .ssup-picked-count{flex-shrink:0;font-size:11px;white-space:nowrap;color:#206e64;background:#e9f4f1;padding:4px 7px;border-radius:20px}
+.ssup-taxonomy-card .categorychecklist-holder{border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;max-height:242px!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bed1ce transparent}
+.ssup-taxonomy-card .acf-checkbox-list{padding:0!important;margin:0!important}
+.ssup-taxonomy-card .acf-checkbox-list li{margin:0!important;padding:0!important;line-height:1.4!important}
+.ssup-taxonomy-card .acf-checkbox-list li>label{display:flex!important;gap:8px;align-items:flex-start;min-height:36px;padding:8px 7px!important;border-radius:5px;font-size:13px;line-height:1.45!important;color:#263d43;cursor:pointer;word-break:normal;overflow-wrap:anywhere}
+.ssup-taxonomy-card .acf-checkbox-list li>label:hover{background:#f1f6f5}
+.ssup-taxonomy-card .acf-checkbox-list li>label:has(input:checked){background:#e7f3ef;color:#175b51}
+.ssup-taxonomy-card .acf-checkbox-list li>label:focus-within{outline:2px solid #2271b1;outline-offset:-2px}
+.ssup-taxonomy-card .acf-checkbox-list input[type=checkbox]{flex-shrink:0;width:17px;height:17px;min-width:17px;margin:1px 0 0!important;border-color:#95aaa9}
+.ssup-taxonomy-card .ssup-choice-name{flex:1}
+.ssup-taxonomy-card .ssup-pending-badge{font-size:10px;white-space:nowrap;color:#7b6d46;background:#f5f1e4;padding:2px 5px;border-radius:4px}
+.ssup-taxonomy-card .acf-checkbox-list .children{padding-left:14px!important;margin:0 0 0 8px!important;border-left:1px solid #dce8e5}
+.ssup-taxonomy-card .ssup-no-matches{color:#687c7f;font-size:13px;padding:12px 6px;margin:0}
+.ssup-taxonomy-card [hidden]{display:none!important}
+@container ssup-picker (max-width:839px){.acf-fields:has(>.ssup-taxonomy-card){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container ssup-picker (max-width:559px){.acf-fields:has(>.ssup-taxonomy-card){grid-template-columns:minmax(0,1fr);padding:12px;gap:12px}.ssup-taxonomy-card .ssup-picker-search{font-size:16px;height:40px}.ssup-taxonomy-card .acf-checkbox-list li>label{min-height:42px;font-size:14px;padding:10px 7px!important}}

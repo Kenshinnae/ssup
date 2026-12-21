@@ -1,0 +1,183 @@
+{
+  "../app/public/wp-content/themes/ssup-innovation/assets/backgrounds/catalog-texture.webp": {
+    "file": "assets/catalog-texture-DfhoPtoC.webp",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/backgrounds/catalog-texture.webp"
+  },
+  "../app/public/wp-content/themes/ssup-innovation/assets/backgrounds/contact-desktop.webp": {
+    "file": "assets/contact-desktop-D89zNkqG.webp",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/backgrounds/contact-desktop.webp"
+  },
+  "../app/public/wp-content/themes/ssup-innovation/assets/backgrounds/contact-mobile.webp": {
+    "file": "assets/contact-mobile-BQsERpZC.webp",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/backgrounds/contact-mobile.webp"
+  },
+  "../app/public/wp-content/themes/ssup-innovation/assets/backgrounds/stats-desktop.webp": {
+    "file": "assets/stats-desktop-C4iTwH_q.webp",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/backgrounds/stats-desktop.webp"
+  },
+  "../app/public/wp-content/themes/ssup-innovation/assets/backgrounds/stats-mobile.webp": {
+    "file": "assets/stats-mobile-DlMKQEgD.webp",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/backgrounds/stats-mobile.webp"
+  },
+  "../app/public/wp-content/themes/ssup-innovation/assets/icons/catalog-check.svg": {
+    "file": "assets/catalog-check-CGE7NAyo.svg",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/icons/catalog-check.svg"
+  },
+  "../app/public/wp-content/themes/ssup-innovation/assets/icons/catalog-sales.svg": {
+    "file": "assets/catalog-sales-DizU19cA.svg",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/icons/catalog-sales.svg"
+  },
+  "../app/public/wp-content/themes/ssup-innovation/assets/icons/catalog-zoom.svg": {
+    "file": "assets/catalog-zoom-CjRWSVvw.svg",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/icons/catalog-zoom.svg"
+  },
+  "../app/public/wp-content/themes/ssup-innovation/assets/icons/chemistry.svg": {
+    "file": "assets/chemistry-gOvNiXwj.svg",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/icons/chemistry.svg"
+  },
+  "../app/public/wp-content/themes/ssup-innovation/assets/icons/date.svg": {
+    "file": "assets/date-DAgV97ir.svg",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/icons/date.svg"
+  },
+  "../app/public/wp-content/themes/ssup-innovation/assets/icons/event.svg": {
+    "file": "assets/event-XrIK9H2M.svg",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/icons/event.svg"
+  },
+  "../app/public/wp-content/themes/ssup-innovation/assets/icons/globe.svg": {
+    "file": "assets/globe-BqOQuQz3.svg",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/icons/globe.svg"
+  },
+  "../app/public/wp-content/themes/ssup-innovation/assets/icons/next.svg": {
+    "file": "assets/next-DO85NQC5.svg",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/icons/next.svg"
+  },
+  "../app/public/wp-content/themes/ssup-innovation/assets/icons/pin.svg": {
+    "file": "assets/pin-DCxVuGZS.svg",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/icons/pin.svg"
+  },
+  "../app/public/wp-content/themes/ssup-innovation/assets/icons/plus.svg": {
+    "file": "assets/plus-C2TAhTi5.svg",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/icons/plus.svg"
+  },
+  "../app/public/wp-content/themes/ssup-innovation/assets/icons/search.svg": {
+    "file": "assets/search-B7yjnLfb.svg",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/icons/search.svg"
+  },
+  "../app/public/wp-content/themes/ssup-innovation/assets/icons/star.svg": {
+    "file": "assets/star-BnTUs9DF.svg",
+    "src": "../app/public/wp-content/themes/ssup-innovation/assets/icons/star.svg"
+  },
+  "_tabs-C_J3Nhl7.js": {
+    "file": "assets/tabs-C_J3Nhl7.js",
+    "name": "tabs"
+  },
+  "src/about.css": {
+    "file": "assets/about-vY90KpjD.css",
+    "src": "src/about.css",
+    "isEntry": true,
+    "name": "about",
+    "names": [
+      "about.css"
+    ]
+  },
+  "src/cards.js": {
+    "file": "assets/cards-Bw3p53NC.js",
+    "name": "cards",
+    "src": "src/cards.js",
+    "isEntry": true,
+    "css": [
+      "assets/cards-ttbV0NTM.css"
+    ],
+    "assets": [
+      "assets/stats-desktop-C4iTwH_q.webp",
+      "assets/plus-C2TAhTi5.svg",
+      "assets/next-DO85NQC5.svg",
+      "assets/star-BnTUs9DF.svg",
+      "assets/date-DAgV97ir.svg",
+      "assets/event-XrIK9H2M.svg",
+      "assets/pin-DCxVuGZS.svg",
+      "assets/contact-desktop-D89zNkqG.webp",
+      "assets/stats-mobile-DlMKQEgD.webp",
+      "assets/contact-mobile-BQsERpZC.webp"
+    ]
+  },
+  "src/catalog.css": {
+    "file": "assets/catalog-lMUKAO1n.css",
+    "src": "src/catalog.css",
+    "isEntry": true,
+    "name": "catalog",
+    "names": [
+      "catalog.css"
+    ]
+  },
+  "src/finder.jsx": {
+    "file": "assets/finder-DIRRSqrj.js",
+    "name": "finder",
+    "src": "src/finder.jsx",
+    "isEntry": true,
+    "css": [
+      "assets/finder-BzHhIRyE.css"
+    ]
+  },
+  "src/news.jsx": {
+    "file": "assets/news-CAMGFQrY.js",
+    "name": "news",
+    "src": "src/news.jsx",
+    "isEntry": true,
+    "imports": [
+      "_tabs-C_J3Nhl7.js"
+    ],
+    "css": [
+      "assets/news-B3Vs18wK.css"
+    ]
+  },
+  "src/pages.js": {
+    "file": "assets/pages-Cj30WW4x.js",
+    "name": "pages",
+    "src": "src/pages.js",
+    "isEntry": true,
+    "imports": [
+      "_tabs-C_J3Nhl7.js"
+    ],
+    "css": [
+      "assets/pages-3o5bDrB1.css"
+    ],
+    "assets": [
+      "assets/contact-desktop-D89zNkqG.webp",
+      "assets/chemistry-gOvNiXwj.svg",
+      "assets/contact-mobile-BQsERpZC.webp"
+    ]
+  },
+  "src/showcase.js": {
+    "file": "assets/showcase-B2qPmzfY.js",
+    "name": "showcase",
+    "src": "src/showcase.js",
+    "isEntry": true,
+    "css": [
+      "assets/showcase-3yza9duq.css"
+    ]
+  },
+  "src/site.js": {
+    "file": "assets/site-DQ72r52p.js",
+    "name": "site",
+    "src": "src/site.js",
+    "isEntry": true,
+    "css": [
+      "assets/site-BE0VvF1D.css"
+    ],
+    "assets": [
+      "assets/search-B7yjnLfb.svg",
+      "assets/globe-BqOQuQz3.svg",
+      "assets/catalog-sales-DizU19cA.svg"
+    ]
+  },
+  "src/technology.css": {
+    "file": "assets/technology-yKcR102B.css",
+    "src": "src/technology.css",
+    "isEntry": true,
+    "name": "technology",
+    "names": [
+      "technology.css"
+    ]
+  }
+}

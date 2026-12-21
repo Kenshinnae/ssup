@@ -1,0 +1,18 @@
+{
+  "name": "ssup-wordpress-assets",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "package": "npm run build && node ../scripts/package-wordpress.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.3",
+    "gsap": "3.15.0",
+    "swiper": "12.2.0",
+    "tailwindcss": "4.3.3",
+    "vite": "7.3.7"
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSUP R&amp;I · ตรวจแบบหน้าเว็บ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e8eeef;color:#0b1429;font:15px system-ui,sans-serif}
+header{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:14px;background:white;box-shadow:0 1px 8px #0b142912}
+b{color:#15786b;letter-spacing:.02em;margin-right:10px}
+select,a,button{border:0;background:#edf3f2;border-radius:12px;padding:10px 14px;font:inherit;color:inherit;text-decoration:none;cursor:pointer;min-height:44px;max-width:100%}
+a{background:#0b1429;color:white}
+button[aria-pressed=true]{background:#15786b;color:white}
+button:disabled{cursor:default;opacity:.45}
+nav{display:flex;gap:4px;max-width:100%}
+nav select{min-width:0;text-overflow:ellipsis}
+main{padding:24px 0}
+img{max-width:100%;display:block;margin:auto;background:white;box-shadow:0 6px 24px #0b142918}
+@media(max-width:850px){header{gap:6px;padding:8px}b{display:none}a,button,select{padding:6px 10px;font-size:14px;min-height:40px}main{padding:12px 0}}
+@media(forced-colors:none){select{appearance:none;padding-right:40px;background:#edf3f2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' stroke='%230b1429' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") right 12px center/20px no-repeat}}
+</style>
+<header>
+ <b>SSUP R&amp;I</b>
+ <nav aria-label="เลือกหน้า">
+  <button id="prev" aria-label="หน้าก่อนหน้า">←</button>
+  <select aria-label="ภาพตัวอย่าง">
+   <option value="filters" data-url="ingredient-finder/">01 · Ingredient filters</option>
+   <option value="finder" data-url="ingredient-finder/">02 · Ingredient Finder</option>
+   <option value="formulas" data-draft="true" data-url="?page_id=1117&amp;preview=true">03 · Draft · Formulation Concepts</option>
+   <option value="formula-filters" data-draft="true" data-url="?page_id=1117&amp;preview=true">04 · Draft · Formulation filters</option>
+   <option value="sustainability" data-url="sustainability/">05 · Sustainability</option>
+   <option value="news" data-url="news-insight/">06 · News &amp; Insight</option>
+   <option value="article" data-url="intarg-2026-gold-medal-for-oriental-orchid-bioferment/">07 · Blog detail</option>
+   <option value="contact" data-url="contact-us/">08 · Contact Us</option>
+   <option value="visit" data-url="contact-us/?enquiry=visit#enquiry">09 · Open Lab visit</option>
+   <option value="partnership" data-url="contact-us/?enquiry=partnership#enquiry">10 · Partnership enquiry</option>
+   <option value="general" data-url="contact-us/?enquiry=general#enquiry">11 · General enquiry</option>
+   <option value="sample" data-url="our-ingredients/oriental-orchid-pdrn/">12 · Contact Sales</option>
+   <option value="home" data-url="">13 · Homepage</option>
+   <option value="catalog" data-url="our-ingredients/">14 · Our Ingredients</option>
+   <option value="ingredient" data-url="our-ingredients/oriental-orchid-pdrn/">15 · Ingredient detail</option>
+   <option value="technology" data-url="technology/">16 · Technology</option>
+   <option value="platform" data-url="technology/double-biofermentation/">17 · Platform detail</option>
+   <option value="about" data-url="about/">18 · About</option>
+   <option value="tech-sales" data-url="technology/double-biofermentation/">19 · Technology · Contact Sales</option>
+   <option value="cta-sales" data-url="our-ingredients/oriental-orchid-pdrn/#contact">20 · Ingredient · Request Sample</option>
+   <option value="phytosync" data-url="technology/phytosync-technology/">21 · Technology · PhytoSync</option>
+  </select>
+  <button id="next" aria-label="หน้าถัดไป">→</button>
+ </nav>
+ <nav aria-label="ขนาดภาพ">
+  <button data-size="375">Mobile 375</button>
+  <button data-size="1440">Desktop 1440</button>
+ </nav>
+ <a target="_blank" rel="noopener">เปิดเว็บจริง ↗</a>
+</header>
+<main><img alt=""></main>
+<script>
+const list=document.querySelector('select'),preview=document.querySelector('img'),sizes=document.querySelectorAll('[data-size]');
+const previous=document.getElementById('prev'),nextPage=document.getElementById('next');
+let width='375';
+function render(){
+ const [name,size]=location.hash.slice(1).split('/');
+ list.value=name;
+ if(list.selectedIndex<0)list.selectedIndex=0;
+ width=size==='1440'?'1440':'375';
+ const choice=list.selectedOptions[0];
+ previous.disabled=!list.selectedIndex;
+ nextPage.disabled=list.selectedIndex===list.length-1;
+ sizes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.size===width));
+ document.querySelector('header a').textContent=choice.dataset.draft?'Preview หลังบ้าน ↗':'เปิดเว็บจริง ↗';
+ document.querySelector('header a').href='http://ssup.local/'+choice.dataset.url;
+ preview.alt=choice.textContent+' · '+width+'px';
+ preview.width=Number(width);
+ preview.src=choice.value+'-'+width+'.webp';
+ window.scrollTo(0,0);
+}
+function change(){location.hash=list.value+'/'+width}
+list.onchange=change;
+previous.onclick=()=>{list.selectedIndex--;change()};
+nextPage.onclick=()=>{list.selectedIndex++;change()};
+sizes.forEach(b=>b.onclick=()=>{width=b.dataset.size;change()});
+window.onhashchange=render;
+render();
+</script>
+</html>

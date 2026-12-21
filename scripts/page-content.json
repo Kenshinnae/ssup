@@ -1,0 +1,161 @@
+{
+  "sustainability": {
+    "page_heading": "Formulating a Better Future",
+    "page_eyebrow": "Sustainability",
+    "page_description": "Sustainability at SSUP R&I starts in the lab: plant tissue culture, upcycled agricultural residues and Clean Formulation Guidelines.",
+    "page_image": "@forest",
+    "framework_title": "Positive Framework",
+    "principles_list": [
+      {
+        "icon": "@eco",
+        "title": "Planet Positive",
+        "text": "Minimizing our environmental footprint through upcycling agricultural residues and utilizing low-energy White Technology (Eco-fermentation).",
+        "color": "#e1dde7"
+      },
+      {
+        "icon": "@people",
+        "title": "People Positive",
+        "text": "Ensuring fair trade practices, supporting Thai local communities, and prioritizing the safety and well-being of our researchers and end-consumers.",
+        "color": "#dfeeee"
+      },
+      {
+        "icon": "@secure",
+        "title": "Product Positive",
+        "text": "Creating clean, efficacious formulations. Our actives are developed under strict Clean Formulation guidelines, avoiding controversial chemicals.",
+        "color": "#eddece"
+      }
+    ],
+    "story_title": "From rejected orchids to a cosmetic active",
+    "story_description": "How Phalaenopsis orchid pollen becomes Oriental Orchid BioFerment™.",
+    "story_left": "@flower",
+    "story_right": "@serum",
+    "steps": [
+      {
+        "value": "≈20%",
+        "text": "of Thai Phalaenopsis orchid production is rejected for export. We turn that pollen into Oriental Orchid BioFerment™ through Double-BioFermentation."
+      },
+      {
+        "value": "Pollen",
+        "text": "The flower pollen is a natural source rich in phenolics and antioxidants."
+      },
+      {
+        "value": "2 steps",
+        "text": "Double-BioFermentation with Saccharomyces sp. SSUP Y1, then Lactobacillus sp. SSUP B1."
+      },
+      {
+        "value": "340",
+        "text": "Oriental Princess branches in Thailand sell the finished Youth Revival Essence."
+      }
+    ],
+    "story_link": {
+      "title": "Ingredient Finder",
+      "url": "/ingredient-finder/",
+      "target": ""
+    },
+    "impact_title": "Impact in numbers",
+    "impact_intro": "Illustrative figures for review. SSUP R&I data is pending.",
+    "metrics": [
+      {
+        "value": "99%",
+        "text": "Average water saved per kg of ingredient vs. traditional plant extraction",
+        "source": "Sample · Vytrus Biotech"
+      },
+      {
+        "value": "Top 5%",
+        "text": "EcoVadis Gold rating among companies assessed worldwide",
+        "source": "Sample · Vytrus Biotech, Jul 2026"
+      },
+      {
+        "value": "2024",
+        "text": "Corporate carbon footprint calculated and publicly reported",
+        "source": "Sample · Vytrus Biotech, Mar 2026"
+      },
+      {
+        "value": "—",
+        "text": "Agricultural by-products upcycled per year",
+        "source": "SSUP R&I data needed"
+      }
+    ],
+    "community_photo": "@community",
+    "community_title": "Empowering Local Communities",
+    "community_lead": "Our sourcing strategy begins at home.",
+    "community_list": [
+      {
+        "text": "Upcycling agricultural by-products — fruit peels, seeds and leaves — into cosmetic actives"
+      },
+      {
+        "text": "Partnering directly with Thai agricultural cooperatives"
+      },
+      {
+        "text": "Promoting biodiversity conservation in sourcing regions"
+      }
+    ],
+    "standards_title": "Certifications and standards",
+    "standards_list": [
+      {
+        "logo": "@iso",
+        "title": "ISO 9001:2015",
+        "caption": "R&D Center"
+      },
+      {
+        "logo": "@cruelty",
+        "title": "Cruelty-free",
+        "caption": "No animal testing (SSUP Group)"
+      },
+      {
+        "logo": "@cosmos",
+        "title": "COSMOS",
+        "caption": ""
+      },
+      {
+        "logo": "@halal",
+        "title": "Halal",
+        "caption": ""
+      }
+    ],
+    "recognition_label": "Award-winning research",
+    "recognition_title": "Awards & Recognition",
+    "recognition_intro": "Honours in 2026 for ingredients and technologies developed at SSUP R&I.",
+    "recognition_photo": "@awards",
+    "recognition_mobile": "@awards-m"
+  },
+  "contact": {
+    "page_heading": "How can we help?",
+    "page_eyebrow": "Contact us",
+    "page_description": "Get in touch with our research and innovation team.",
+    "contact_title": "Let's Formulate Your Next Success",
+    "contact_intro": "Connect with our scientific team for sample requests, technical support, or open lab visits.",
+    "contact_question": "How can we help you today?",
+    "tab_sample": "Request a sample",
+    "tab_visit": "Open Lab visit",
+    "tab_partnership": "Partnership enquiry",
+    "tab_general": "General enquiry",
+    "contact_submit": "Submit Request",
+    "contact_success": "Thank you. Your request has been received.",
+    "contact_privacy": "I agree to SSUP R&I using my contact details to respond to this request.",
+    "map_embed_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1937.6600021870279!2d100.54791214498898!3d13.759565800000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e29f35c9c30b1f%3A0xec32657614d7638d!2z4Lit4Liy4LiE4Liy4Lij4Lih4Li54Lil4LiZ4Li04LiY4Li04Lio4Lix4LiB4LiU4Li04LmM4Lie4Lij4LiX4Lij4Lix4Lie4Lii4LmMICgg4Lid4Lix4LmI4LiH4Lib4Lij4Liw4LiV4Li54LiX4Liy4LiH4LmA4LiC4LmJ4LiyICk!5e0!3m2!1sth!2sth!4v1797429678006!5m2!1sth!2sth",
+    "map_url": "https://www.google.com/maps?cid=17019777499616732045",
+    "contact_touch": "Get in touch",
+    "contact_location": "89 Soi Ratchataphan, Ratchaprarop Road, Makkasan, Ratchathevee, Bangkok 10400",
+    "contact_phone": "+66 270 05800 (ext.9503)",
+    "line_text": "LINE Official Account\nChat with our team on LINE",
+    "line_hint": "Scan the QR code with the LINE app.",
+    "line_qr": "@line"
+  },
+  "news": {
+    "page_eyebrow": "NEWS & INSIGHT",
+    "page_heading": "Get to Know",
+    "page_description": "Explore our latest research, news and events.",
+    "updates_title": "Latest Updates",
+    "events_title": "Upcoming Events"
+  },
+  "formulations": {
+    "page_heading": "Formulation Concepts",
+    "page_eyebrow": "active ingredients",
+    "page_description": "Market-ready cosmetic recipes engineered by SSUP R&I skin scientists. Find your next blockbuster product.",
+    "page_image": "@concepts",
+    "formula_finder": "Formulation Finder",
+    "formula_label": "Key SSUP R&I Ingredients",
+    "formula_cta": "Request More Information"
+  }
+}

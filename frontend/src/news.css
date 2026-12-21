@@ -1,0 +1,22 @@
+/* Stack the loading layer over the current cards so the events below stay in place. */
+.news-body {position:relative}
+#news-loading {position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.news-body:has([data-total="0"]) #news-loading {position:static}
+#news-loading:not(:empty) + #news-results {visibility:hidden}
+#news-loading:not(:empty) + #news-results[data-total="0"] {display:none}
+.news-error {margin-bottom:24px;color:#9c2f2f}
+.news-skeleton > div {position:relative;overflow:hidden}
+.news-skeleton .ss-story-image {background:#eaf2f1}
+.news-skeleton span {display:block;border-radius:30px;background:#e8f0ef}
+.news-skeleton .news-placeholder-tag {width:28%;height:26px;margin:16px 0 16px;background:#d8e7e5}
+.news-placeholder-title {width:94%;height:20px}
+.news-placeholder-line {width:67%;height:20px;margin-top:8px}
+.news-placeholder-date {width:27%;height:16px;margin-top:17px}
+@media (prefers-reduced-motion:no-preference) {
+    .news-skeleton > div::after {
+        content:"";position:absolute;inset:0;
+        background:linear-gradient(105deg,transparent 28%,#ffffffa8 50%,transparent 72%);
+        animation:news-shimmer 1.5s ease-in-out infinite
+    }
+    @keyframes news-shimmer {from {transform:translateX(-100%)} to {transform:translateX(100%)}}
+}
