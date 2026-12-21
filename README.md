@@ -28,3 +28,15 @@ npm run package
 ```
 
 Use `npm run dev` in `frontend` to rebuild assets when source files change.
+
+## Hostinger
+
+Select the `hostinger` branch for a deployment targeting `public_html/wp-content`. Its root contains only `themes/ssup-innovation` and `plugins/ssup-core`. Confirm the host preserves other files in an existing WordPress installation before deploying. Never empty the live `wp-content` directory.
+
+After rebuilding and committing the release ZIPs and matching source on `main`, run these commands from the project root. Publishing the deployment branch is a separate step from pushing `main`.
+
+```sh
+git fetch origin
+python3 scripts/prepare-hostinger.py
+git push origin hostinger
+```
