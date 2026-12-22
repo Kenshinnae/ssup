@@ -22,12 +22,34 @@ async function check(browser, width) {
     async function open(field, query) {
         await field.evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}));
         await click(field);
-        await input.waitFor();
-        assert(await input.evaluate(el => document.activeElement === el));
+        const control = query ? input : menu.getByRole('listbox');
+        await control.waitFor();
+        assert(await control.evaluate(el => document.activeElement === el));
         const bounds = await menu.boundingBox();
         assert(bounds.x >= 0 && bounds.x + bounds.width <= width && bounds.y >= 0 &&
             bounds.y + bounds.height <= page.viewportSize().height, 'Menu outside viewport');
-        await input.fill(query);
+        if (query) await input.fill(query);
+        else {
+            assert.equal(await menu.locator('input').count(), 0);
+            assert.equal(await menu.getByRole('option').count(), 2);
+        }
+    }
+    async function checkConsent(form) {
+        const label = form.locator('.ff_tc_label');
+        await label.waitFor();
+        for (const checked of [false, true]) {
+            const checkbox = label.locator('input[type=checkbox]');
+            await checkbox.setChecked(checked);
+            const offset = await label.evaluate(el => {
+                const center = node => {
+                    const {top, height} = node.getBoundingClientRect();
+                    return top + height / 2;
+                };
+                return center(el.querySelector('input')) - center(el.querySelector('.ff_t_c'));
+            });
+            assert(Math.abs(offset) <= 1, 'Consent checkbox vertical offset: ' + offset);
+        }
+        await label.locator('input[type=checkbox]').uncheck();
     }
     await page.goto(site + '/');
     const link = page.locator('.ss-functions .ss-chips a').first();
@@ -69,20 +91,31 @@ async function check(browser, width) {
     await open(country, 'thailand');
     await click(menu.getByRole('option').first());
     assert.match(await country.locator('option:checked').innerText(), /Thailand/);
+    for (const kind of ['sample', 'visit', 'partnership', 'general']) {
+        await click(page.locator('[data-open-form="' + kind + '"]'));
+        await checkConsent(page.locator('#enquiry [data-kind="' + kind + '"]'));
+    }
+    await checkConsent(page.locator('footer .ss-news-form'));
     await page.goto(site + '/ingredient-finder/');
     const finder = page.locator('#finder-order');
-    await open(finder, 'z-a');
-    await input.press('Enter');
+    await open(finder);
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
     await page.waitForURL(/sort=desc/);
-    await open(finder, 'a-z');
+    await open(finder);
     await click(menu.getByRole('option').first());
     await page.waitForURL(site + '/ingredient-finder/');
     await page.goto(site + '/news-insight/');
-    await open(page.locator('.news-sort select'), 'old');
-    await input.press('Enter');
+    const order = page.locator('.news-sort select');
+    await open(order);
+    await page.keyboard.press('Escape');
+    await menu.waitFor({state:'hidden'});
+    assert.equal(await order.inputValue(), 'newest');
+    await open(order);
+    await click(menu.getByRole('option', {name:'Oldest'}));
     await page.waitForURL(/order_by=oldest/);
     assert.deepEqual(errors, []);
-    console.log(browser.browserType().name(), width, 'PASS: links, modal, subject, search, Escape, country, Finder and News');
+    console.log(browser.browserType().name(), width, 'PASS: sample, search, consent alignment, compact Finder and News sorts');
     await page.close();
 }
 

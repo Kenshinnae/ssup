@@ -24,9 +24,11 @@
 .ss-form .fluentform form .ff-el-form-control[aria-invalid=true] {border-color:#b63434}
 .ss-form .fluentform .ff-el-form-check {padding:0;margin:0}
 .ss-form .fluentform .ff-el-form-check .ff_tc_label {
- display:flex;align-items:flex-start;gap:8px;font:400 12px/15px var(--font);color:var(--muted);cursor:pointer;
+ display:flex;align-items:center;gap:8px;font:400 12px/15px var(--font);color:var(--muted);cursor:pointer;
  padding:0;margin:0;letter-spacing:0
 }
+/* Fluent Forms offsets the checkbox by 8px for its default table layout. */
+.ss-form .fluentform .ff_tc_label > .ff_tc_checkbox {flex:none;margin:0;padding:0!important}
 .ss-form .fluentform .ff_t_c,.ss-form .fluentform .ff_t_c p {margin:0;padding:0;font:inherit;color:inherit}
 .ss-form .ff_t_c a {text-decoration:underline}
 .ss-form .fluentform .ff_tc_label input[type=checkbox] {
@@ -90,8 +92,6 @@ html:has(.sales-panel[open]) {overflow:hidden}
 .sales-body .fluentform form .ff_submit_btn_wrapper {margin-top:8px;padding-top:23px;border-top:1px solid #dedede}
 .sales-body .ff-btn-submit {width:100%}
 #enquiry .ff-btn-submit {min-width:167px}
-.ss-form .fluentform form .field-consent .ff-el-form-check-label {align-items:flex-start}
-.ss-form .fluentform form .field-consent .ff-el-form-check-label > span {margin:0;padding:0;flex:none}
 @media(max-width:1160px) {
  #enquiry .request-form {padding:24px}
 }

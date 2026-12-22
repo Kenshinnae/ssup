@@ -2,6 +2,7 @@ import './select-search.css';
 
 // Delegate to the field itself. Finder replaces its form and News owns its select in React.
 const selector = 'select:not([multiple], [size]:not([size="1"]), :disabled, .select2-hidden-accessible, [aria-hidden="true"])';
+const searchThreshold = 4;
 if (typeof HTMLElement.prototype.showPopover === 'function') {
     document.addEventListener('mousedown', event => {
         if (event.button === 0 && event.target.matches(selector)) event.preventDefault();
@@ -24,6 +25,10 @@ if (typeof HTMLElement.prototype.showPopover === 'function') {
 let active;
 function openSearch(select, initial = '') {
     active?.hidePopover();
+    // Count usable choices each time. A placeholder or reset row must not change the mode.
+    const options = [...select.options].filter(option =>
+        !option.closest('[hidden]') && !option.matches(':disabled') && (option.value || select.value));
+    const searchable = options.filter(option => option.value !== '').length >= searchThreshold;
     const popup = document.createElement('div');
     popup.popover = 'auto';
     popup.className = 'ss-select-menu';
@@ -34,26 +39,31 @@ function openSearch(select, initial = '') {
         <p role="status" hidden>No results found</p>`;
     const [search, list, empty] = popup.children;
     const label = select.getAttribute('aria-label') || select.labels[0]?.firstChild?.textContent.trim() || select.name;
-    search.setAttribute('aria-label', 'Search ' + label);
     list.setAttribute('aria-label', label);
-    search.value = initial;
-    const options = [...select.options].filter(option =>
-        !option.hidden && !option.matches(':disabled') && (option.value || select.value));
+    if (searchable) {
+        search.setAttribute('aria-label', 'Search ' + label);
+        search.value = initial;
+        search.addEventListener('input', filter);
+    } else {
+        search.remove();
+        list.tabIndex = -1;
+    }
+    const control = searchable ? search : list;
     let current;
     function highlight(item) {
         current?.classList.remove('is-active');
         current = item;
-        if (!item) return search.removeAttribute('aria-activedescendant');
+        if (!item) return control.removeAttribute('aria-activedescendant');
         item.classList.add('is-active');
-        search.setAttribute('aria-activedescendant', item.id);
+        control.setAttribute('aria-activedescendant', item.id);
         const top = item.offsetTop;
         const bottom = top + item.offsetHeight;
         if (top < list.scrollTop) list.scrollTop = top;
         else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
     }
     function filter() {
-        const query = search.value.trim().toLowerCase();
-        const results = options.filter(option => option.label.toLowerCase().includes(query));
+        const query = searchable ? search.value.trim().toLowerCase() : '';
+        const results = query ? options.filter(option => option.label.toLowerCase().includes(query)) : options;
         list.replaceChildren(...results.map(option => {
             const row = document.createElement('div');
             row.id = 'ss-option-' + option.index;
@@ -98,8 +108,11 @@ function openSearch(select, initial = '') {
         popup.style.top = Math.max(top, Math.min(bottom - actual, preferred)) + 'px';
     }
 
-    search.addEventListener('input', filter);
-    search.addEventListener('keydown', event => {
+    function jumpToLetter(letter) {
+        const row = [...list.children].find(item => item.textContent.trim().toLowerCase().startsWith(letter.toLowerCase()));
+        if (row) highlight(row);
+    }
+    control.addEventListener('keydown', event => {
         if (event.isComposing) return;
         if (event.key === 'Tab' || event.key === 'Escape') {
             if (event.key === 'Escape') {
@@ -108,13 +121,18 @@ function openSearch(select, initial = '') {
             }
             popup.hidePopover();
             select.focus({preventScroll:true});
-        } else if (event.key === 'Enter') {
+        } else if (event.key === 'Enter' || (!searchable && event.key === ' ')) {
             event.preventDefault();
             if (current) choose(current);
         } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             event.preventDefault();
             highlight(event.key === 'ArrowDown' ? current?.nextElementSibling || list.firstElementChild
                 : current?.previousElementSibling || list.lastElementChild);
+        } else if (!searchable && (event.key === 'Home' || event.key === 'End')) {
+            event.preventDefault();
+            highlight(event.key === 'Home' ? list.firstElementChild : list.lastElementChild);
+        } else if (!searchable && event.key.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
+            jumpToLetter(event.key);
         }
     });
     list.addEventListener('mousedown', event => event.preventDefault());
@@ -142,5 +160,6 @@ function openSearch(select, initial = '') {
     active = popup;
     popup.showPopover();
     filter();
-    search.focus({preventScroll:true});
+    if (!searchable && initial) jumpToLetter(initial);
+    control.focus({preventScroll:true});
 }

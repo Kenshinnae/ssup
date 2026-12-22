@@ -254,7 +254,7 @@ html:has(.catalog-lightbox[open]) {overflow:hidden}
 }
 .ss-finder .filter-group {padding-block:20px}
 .ss-finder .filter-group:first-child {padding-top:0}
-.ss-finder .filter-option {font-size:16px;line-height:20px;gap:12px;margin-bottom:8px}
+.ss-finder .filter-option {align-items:center;font-size:16px;line-height:20px;gap:12px;margin-bottom:8px}
 .ss-finder .filter-option input {width:20px;height:20px;flex-basis:20px;border-radius:4px}
 .ss-finder .filter-option input:checked {border-color:var(--teal);background:var(--teal)}
 .ss-finder .filter-options {padding-top:20px}

@@ -64,7 +64,7 @@
     font:400 32px/1 var(--font);color:var(--ink);background:transparent
 }
 .filter-dialog #finder-form {overflow-y:auto;overscroll-behavior:contain;padding:24px 16px;scroll-padding-top:16px}
-.filter-dialog .filter-option {padding:8px 0;margin:0;align-items:flex-start}
+.filter-dialog .filter-option {padding:8px 0;margin:0;align-items:center}
 .filter-dialog .filter-option input {margin:0}
 .filter-dialog .filter-group summary {min-height:28px;align-items:center}
 .filter-dialog .filter-options {padding-top:12px}
