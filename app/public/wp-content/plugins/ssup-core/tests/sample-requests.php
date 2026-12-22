@@ -49,6 +49,11 @@ $check($submit('sample', $ingredient->ID), 'Missing sample request');
 $check(!$submit('sample', $technology->ID), 'Non-ingredient submitted as ingredient');
 $check(!$submit('quick', 0), 'Missing detail ID accepted');
 $check($submit('general', $technology->ID), 'Missing technology subject on the contact page');
+ob_start();
+get_template_part('template-parts/ingredient-card', null, ['ingredient_id'=>$ingredient->ID, 'sample'=>'Request Sample']);
+$enabled = ob_get_clean();
+$check(strpos($enabled, 'href="' . esc_url(get_permalink($ingredient->ID) . '#request-sample') . '"') !== false, 'Missing detail sample link');
+$check(strpos($enabled, 'contact-us') === false, 'Card sent a sample request to Contact Us');
 foreach ([$ingredient, $technology] as $post) {
     $id = $post->ID;
     $group = $post === $ingredient ? 'ssup_profile' : 'ssup_platform_intro';
@@ -64,7 +69,7 @@ foreach ([$ingredient, $technology] as $post) {
     ssup_sales_button(ssup_setting('cta_link'), 'catalog-sales');
     ssup_catalog_contact();
     $detail = ob_get_clean();
-    $check(strpos($detail, 'catalog-sales') === false && strpos($detail, 'enquiry=sample') === false, 'Disabled CTA');
+    $check(!ssup_has_sample_panel($id) && strpos($detail, 'catalog-sales') === false && strpos($detail, 'enquiry=sample') === false, 'Disabled CTA');
     $check(strpos($detail, 'enquiry=general') !== false, 'Missing general contact');
 }
 $check(!$submit('sample', $ingredient->ID), 'Accepted unavailable ingredient');

@@ -26,11 +26,12 @@
   color: var(--teal);
 }
 
-/* Keep the native picker and reserve the same space for its chevron in every form. */
+/* The native field displays the selected value and works without the search popup. */
 form select:not([multiple], [size]:not([size="1"])),
 .ss-finder .sort-label select,
 .ss-form .fluentform form select.ff-el-form-control:not([multiple], [size]:not([size="1"])) {
   appearance: none;
+  -webkit-tap-highlight-color: transparent;
   cursor: pointer;
   text-overflow: ellipsis;
   padding-right: 40px;

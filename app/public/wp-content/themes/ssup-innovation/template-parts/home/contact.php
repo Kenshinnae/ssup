@@ -13,9 +13,9 @@ if (is_singular(['ssup_ingredient', 'ssup_science']) && $secondary) {
     $id = ssup_sample_detail_id();
     if (!$id) {
         $secondary = null;
-    } elseif (($secondary['url'] ?? '') === ssup_contact_url('sample')) {
+    } else {
         $secondary['url'] = ssup_sample_url($id);
-        if (!empty($GLOBALS['ssup_sales_label'])) { $secondary_class .= ' js-sales'; }
+        $secondary_class .= ' js-sales';
     }
 }
 ssup_picture($args, 'ss-cover'); ?>

@@ -37,13 +37,23 @@ function mountSSUPPage(root) {
   // Let long ACF copy scroll fully into view before the next panel covers it.
   const panels = root.querySelectorAll('.catalog-stack .catalog-split:not(:last-child,.catalog-tech)');
   if (panels.length && 'ResizeObserver' in window) {
+    const stack = matchMedia('(min-width: 701px) and (prefers-reduced-motion: no-preference)');
     const measure = new ResizeObserver(entries => {
+      if (!stack.matches) return;
       for (const {target} of entries) {
         target.style.setProperty('--card-height', target.offsetHeight + 'px');
       }
     });
+    const updateStack = () => {
+      measure.disconnect();
+      panels.forEach(panel => {
+        if (stack.matches) measure.observe(panel);
+        else panel.style.removeProperty('--card-height');
+      });
+    };
     dispose.push(() => measure.disconnect());
-    panels.forEach(panel => measure.observe(panel));
+    listen(stack, 'change', updateStack);
+    updateStack();
   }
   const photo = root.querySelector('a.catalog-photo');
   const lightbox = root.querySelector('.catalog-lightbox');

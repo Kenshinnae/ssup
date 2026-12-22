@@ -131,7 +131,7 @@ async function check(browser, mobile) {
     const browser=await (safari?webkit:chromium).launch({executablePath:safari || process.env.SSUP_CHROMIUM});
     try {
         for (const mobile of [false,true]) await check(browser,mobile);
-        const basic=await browser.newPage({...phone,javaScriptEnabled:false});
+        const basic=await browser.newPage({...phone,javaScriptEnabled:false,reducedMotion:'reduce'});
         basic.setDefaultTimeout(6500);
         await basic.goto(site);
         await basic.locator('#latest .pagination a').last().click();

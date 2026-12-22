@@ -29,13 +29,8 @@ $demo = get_post_meta($post_id, '_ssup_demo', true) === '1';
         </div><?php endif; ?>
     </div>
     <div class="card-footer">
-        <?php if (!empty($args['sample']) && function_exists('ssup_sample_available') && ssup_sample_available($post_id)) :
-            $sample = ssup_setting('sample') ?: [];
-            $sample['title'] = $args['sample'];
-            if (empty($sample['url']) || $sample['url'] === ssup_contact_url('sample')) {
-                $sample['url'] = ssup_sample_url($post_id);
-            }
-            ssup_button($sample, 'ss-text', '');
+        <?php if (!empty($args['sample']) && ssup_has_sample_panel($post_id)) :
+            ssup_button(['title'=>$args['sample'], 'url'=>ssup_sample_url($post_id)], 'ss-text');
         endif; ?>
         <a class="button" href="<?php echo esc_url(get_permalink($post_id)); ?>" aria-label="<?php echo esc_attr('View details for ' . get_the_title($post_id)); ?>"><?php echo esc_html($details); ?> <span class="button-plus" aria-hidden="true">+</span></a></div>
 </article>

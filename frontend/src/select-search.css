@@ -1,0 +1,19 @@
+.ss-select-menu {
+    position:fixed; inset:auto; margin:0; padding:8px; box-sizing:border-box;
+    overflow:hidden; border:1px solid #d9e7e5; border-radius:12px; background:white;
+    color:var(--ink); font:400 15px/20px var(--font); box-shadow:0 10px 32px #0b142923;
+}
+.ss-select-menu:popover-open {display:flex;flex-direction:column;gap:6px}
+.ss-select-menu input[type=search] {
+    box-sizing:border-box; width:100%; min-width:0; flex:none; height:42px; margin:0;
+    padding:0 12px 0 38px; border:0; border-radius:7px; font:inherit; font-size:16px;
+    background:#f1f7f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23187a6f' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='7.5' cy='7.5' r='5.5'/%3E%3Cpath d='m12 12 4 4'/%3E%3C/svg%3E") 12px center no-repeat;
+    color:var(--ink); box-shadow:inset 0 0 0 1px var(--teal);
+}
+.ss-select-menu [role=listbox] {position:relative;overflow:auto;overscroll-behavior:contain}
+.ss-select-menu [role=option],.ss-select-menu p {margin:0;padding:11px 12px;overflow-wrap:anywhere}
+.ss-select-menu [role=option] {border-radius:6px;cursor:pointer}
+.ss-select-menu [aria-selected=true] {font-weight:600;color:var(--teal-dark)}
+.ss-select-menu [aria-selected=true]::after {content:'✓';float:right;margin-left:8px;color:#187a6f}
+.ss-select-menu .is-active,.ss-select-menu [role=option]:hover {background:var(--pale);color:var(--teal-dark)}
+.ss-select-menu p {color:var(--muted)}

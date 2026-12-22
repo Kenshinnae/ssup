@@ -61,29 +61,30 @@ function ssup_story_date($id) {
     echo '<time datetime="' . esc_attr(get_the_date('c', $id)) . '">' . esc_html(get_the_date('j M Y', $id)) . '</time>';
 }
 
+function ssup_has_sample_panel($id) {
+    return function_exists('ssup_sample_available') && ssup_sample_available($id)
+        && !empty(ssup_form_ids_for_theme()['quick']);
+}
+
 function ssup_sample_detail_id() {
     if (!is_singular(['ssup_ingredient', 'ssup_science'])) { return 0; }
     $id = get_queried_object_id();
-    return function_exists('ssup_sample_available') && ssup_sample_available($id) ? $id : 0;
+    return ssup_has_sample_panel($id) ? $id : 0;
 }
 
 function ssup_sample_url($id) {
-    return get_post_type($id) === 'ssup_ingredient'
-        ? ssup_contact_url('sample', ['ingredient'=>$id])
-        : ssup_contact_url('general', ['technology'=>$id]);
+    return get_permalink($id) . '#request-sample';
 }
 
-/** Only the side tab on eligible detail pages creates a sales panel. */
+/** A custom side link does not override the sample form opened by a card. */
 function ssup_sales_button($link,$class) {
     $id = ssup_sample_detail_id();
     if (!$id || empty($link['title'])) { return; }
     if (in_array($link['url'] ?? '', ['', '#', ssup_contact_url(), ssup_public_page('contact-us')], true)) {
         $link['url'] = ssup_sample_url($id);
-        if (!empty(ssup_form_ids_for_theme()['quick'])) {
-            $GLOBALS['ssup_sales_label'] = $link['title'];
-            $class .= ' js-sales';
-        }
+        $class .= ' js-sales';
     }
+    $GLOBALS['ssup_sales_label'] = $link['title'];
     ssup_button($link,$class);
 }
 

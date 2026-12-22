@@ -350,13 +350,14 @@
 			const name = group.dataset.name;
 			const key = {ssup_profile:'detail_summary', ssup_platform_intro:'tech_intro'}[name] || name.replace(/^ssup_/, '');
 			const visible = fields.querySelector(':scope > [data-name="visible"]');
-			const checkbox = visible?.querySelector('input[type="checkbox"]');
+			const samples = fields.querySelector(':scope > [data-name="allow_sample"]');
+			const checkbox = (samples || visible)?.querySelector('input[type="checkbox"]');
 			panel.id = name.replace(/_/g, '-');
 			content.id = panel.id + '-fields';
 			const toggle = make('button', 'ssup-panel-toggle');
 			toggle.type = 'button';
 			toggle.setAttribute('aria-controls', content.id);
-			if (checkbox) toggle.append(make('span', 'ssup-panel-number', String(++number)));
+			if (visible) toggle.append(make('span', 'ssup-panel-number', String(++number)));
 			const caption = make('span', 'ssup-panel-caption');
 			const excerpt = make('span', 'ssup-layout-summary');
 			caption.append(make('span', '', title), excerpt);
@@ -380,17 +381,18 @@
 				const button = make('button', 'ssup-layout-visibility');
 				button.type = 'button';
 				button.setAttribute('role', 'switch');
-				button.setAttribute('aria-label', 'Show on page: ' + title);
+				button.setAttribute('aria-label', samples ? 'Allow sample requests' : 'Show on page: ' + title);
 				const showStatus = () => {
 					button.setAttribute('aria-checked', String(checkbox.checked));
-					button.textContent = checkbox.checked ? 'Shown' : 'Hidden';
+					button.textContent = samples ? (checkbox.checked ? 'Samples on' : 'Samples off')
+						: (checkbox.checked ? 'Shown' : 'Hidden');
 				};
 				button.addEventListener('click', event => {
 					event.stopPropagation();
 					checkbox.click();
 				});
 				jQuery(checkbox).on('change.ssupDetail', showStatus);
-				visible.hidden = true;
+				if (visible) visible.hidden = true;
 				header.append(button);
 				showStatus();
 			}

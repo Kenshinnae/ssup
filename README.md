@@ -12,6 +12,12 @@ Custom WordPress theme and companion plugin by [Yoh Dev](https://yoh-dev.space/)
 
 The packages contain the theme and plugin. To migrate an existing site, transfer its database and Media Library separately. See the [WordPress deployment guide](frontend/README.md) for details.
 
+### Sample requests
+
+Open an ingredient in **Ingredients** and use **Samples on/off** on the **Introduction** header or **Allow sample requests** inside it. Both controls edit the same setting. Click **Update** to save. Existing ingredients accept requests by default.
+
+With a published **Contact Sales** form assigned, **Request Sample** opens the ingredient detail page and its form. Turning requests off removes the card link, sales panel and sample form option for that ingredient. **View Details** stays on the right.
+
 ## Development
 
 - [Theme](app/public/wp-content/themes/ssup-innovation/) contains the shared templates, styles and built assets.

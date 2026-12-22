@@ -1,6 +1,6 @@
 <?php
-if (!empty($GLOBALS['ssup_sales_label'])) {
-    get_template_part('template-parts/sales-panel', null, ['label'=>$GLOBALS['ssup_sales_label']]);
+if (ssup_sample_detail_id()) {
+    get_template_part('template-parts/sales-panel', null, ['label'=>$GLOBALS['ssup_sales_label'] ?? __('Contact Sales', 'ssup-innovation')]);
 }
 ?>
 <footer class="ss-footer">

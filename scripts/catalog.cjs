@@ -136,6 +136,13 @@ const errors=[];
  for (const [width,height] of [[1440,1050],[1510,728],[1024,768],[701,480],[700,480],[430,932],[375,812],[320,568]]) {
   await p.setViewportSize({width,height});
   await p.evaluate(async()=>{await document.fonts.ready;await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))});
+  if (width <= 700) {
+   assert.deepEqual(await positions(),['relative','relative','relative']);
+   await panels.nth(1).evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+   const cards=await panels.evaluateAll(els=>els.map(el=>el.getBoundingClientRect().toJSON()));
+   for (let i=1;i<cards.length;i++) assert(cards[i].top>=cards[i-1].bottom-1,'Overlapping mobile sections');
+   continue;
+  }
   assert.deepEqual(await positions(),['sticky','sticky','relative']);
   const stack=await p.locator('.catalog-stack').boundingBox();
   const start=stack.y+await p.evaluate(()=>scrollY);
@@ -170,7 +177,7 @@ const errors=[];
      await Promise.all([...document.querySelectorAll('.catalog-split img')].map(img=>img.decode()));
      await Promise.all(document.querySelector('.catalog-stack').getAnimations({subtree:true}).map(a=>a.finished));
     });
-    const prefix=width===375?'ssup-stack-mobile-':'ssup-stack-';
+    const prefix='ssup-stack-';
     await p.screenshot({path:path.join(preview,prefix+(step+1)+'.jpg'),quality:90});
    }
   }

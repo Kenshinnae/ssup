@@ -92,10 +92,12 @@ function ssup_home_items($type, $selection = [], $limit = 8) {
     return get_posts($query);
 }
 
-foreach (['field_ssup_settings_ssup_sample','field_ssup_home_ingredients_brochure'] as $ssup_link_key) {
-    add_filter('acf/prepare_field/key=' . $ssup_link_key, static function ($field) {
-        $field['instructions'] = 'Set the URL to # to show the label without a destination. Add a full URL to enable the link.';
-        return $field;
-    });
-}
-unset($ssup_link_key);
+add_filter('acf/prepare_field/key=field_ssup_settings_ssup_sample', static function ($field) {
+    $field['instructions'] = 'Only the link text is used. The card opens the sample form on the ingredient page. Change availability under Ingredients → Introduction → Allow sample requests.';
+    return $field;
+});
+
+add_filter('acf/prepare_field/key=field_ssup_home_ingredients_brochure', static function ($field) {
+    $field['instructions'] = 'Set the URL to # to show the label without a destination. Add a full URL to enable the link.';
+    return $field;
+});

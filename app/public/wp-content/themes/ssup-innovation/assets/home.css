@@ -73,8 +73,8 @@
 .ss-banner article:nth-child(3) .ss-title {max-width:50%}
 .ss-ingredients {background:var(--mist)}
 .ss-functions,.ss-chips {display:flex;gap:16px;align-items:center;white-space:nowrap}
-.ss-functions {margin-top:16px;overflow:auto;scrollbar-width:none}
-.ss-functions {letter-spacing:.01em}
+.ss-functions {margin-top:16px;overflow:auto;scrollbar-width:none;letter-spacing:.01em;padding-bottom:3px}
+.ss-functions .ss-chips a {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .ss-functions strong {min-width:150px;color:var(--teal)}
 .ss-ingredients .swiper {margin:36px -12px -12px;padding:12px;overflow:clip}
 .ss-ingredients .swiper-slide {display:flex}

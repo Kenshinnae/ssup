@@ -81,12 +81,12 @@
     ]
   },
   "src/cards.js": {
-    "file": "assets/cards-Bw3p53NC.js",
+    "file": "assets/cards-BSV1itVI.js",
     "name": "cards",
     "src": "src/cards.js",
     "isEntry": true,
     "css": [
-      "assets/cards-ttbV0NTM.css"
+      "assets/cards-DaBKQzkR.css"
     ],
     "assets": [
       "assets/stats-desktop-C4iTwH_q.webp",
@@ -102,7 +102,7 @@
     ]
   },
   "src/catalog.css": {
-    "file": "assets/catalog-wCVABLxn.css",
+    "file": "assets/catalog-BtYX7pUi.css",
     "src": "src/catalog.css",
     "isEntry": true,
     "name": "catalog",
@@ -149,7 +149,7 @@
     ]
   },
   "src/showcase.js": {
-    "file": "assets/showcase-B2qPmzfY.js",
+    "file": "assets/showcase-DqDjK-XV.js",
     "name": "showcase",
     "src": "src/showcase.js",
     "isEntry": true,
@@ -158,12 +158,12 @@
     ]
   },
   "src/site.js": {
-    "file": "assets/site-DQ72r52p.js",
+    "file": "assets/site-D85ngT9R.js",
     "name": "site",
     "src": "src/site.js",
     "isEntry": true,
     "css": [
-      "assets/site-BE0VvF1D.css"
+      "assets/site-6ha8h-21.css"
     ],
     "assets": [
       "assets/search-B7yjnLfb.svg",
